@@ -1,0 +1,69 @@
+# Runs when the daily cloud agent pushes a video folder to a claude/* branch.
+#   script.txt only            -> speaks it, commits work/timing.json back to the branch
+#   script + story + meta.json -> also renders the film, publishes it as a release asset and files the video on main
+# The outcome is always written to work/result.json on the branch, so the agent can read it with git pull.
+name: build
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["videos/**"]
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ github.ref }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q edge-tts numpy
+          npm i --silent && npx playwright install --with-deps chromium > /dev/null
+      - name: Build
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SLUG=$(git diff --name-only origin/main...HEAD -- videos | cut -d/ -f2 | sort -u | tail -1)
+          [[ "$SLUG" =~ ^[a-z0-9-]+$ ]] || { echo "no valid video folder in this push: '$SLUG'"; exit 1; }
+          V="videos/$SLUG"; mkdir -p "$V/work"; URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$SLUG/final.mp4"
+          make() {
+            set -euo pipefail
+            H=$(sha256sum "$V/script.txt" | cut -c1-16)
+            gh release view "$SLUG" > /dev/null 2>&1 || gh release create "$SLUG" --prerelease --target main --title "$SLUG" --notes "Tiny Loops daily video"
+            if [ "$(cat "$V/work/script.sha" 2>/dev/null)" != "$H" ]; then
+              python tools/voice.py "$V"; gh release upload "$SLUG" "$V/work/voice.flac" --clobber; echo "$H" > "$V/work/script.sha"
+            else
+              gh release download "$SLUG" -p voice.flac -D "$V/work" --clobber
+            fi
+            if [ -f "$V/story.js" ] && [ -f "$V/meta.json" ]; then
+              bash tools/build.sh "$V"; gh release upload "$SLUG" "$V/work/final.mp4" --clobber; echo video > /tmp/stage
+            fi
+          }
+          echo voice > /tmp/stage
+          set +e; ( make ) > /tmp/log.txt 2>&1; CODE=$?; set -e
+          cat /tmp/log.txt
+          CODE=$CODE URL="$URL" python - > "$V/work/result.json" <<'EOF'
+          import json, os
+          ok = os.environ["CODE"] == "0"; stage = open("/tmp/stage").read().strip()
+          r = {"commit": os.environ["GITHUB_SHA"], "ok": ok, "stage": stage, "log": open("/tmp/log.txt", encoding="utf-8").read()[-3000:]}
+          if ok and stage == "video": r["video_url"] = os.environ["URL"]
+          print(json.dumps(r, ensure_ascii=False, indent=1))
+          EOF
+          git add "$V/script.txt" && git add -f "$V/work/timing.json" "$V/work/script.sha" "$V/work/result.json" 2>/dev/null || git add -f "$V/work/result.json"
+          git commit -qm "Build result for $SLUG"; git push -q origin "HEAD:$BRANCH"
+          if [ $CODE = 0 ] && [ "$(cat /tmp/stage)" = video ]; then # file the finished video on main (so its topic is never repeated)
+            BUILT=$(git rev-parse HEAD); git checkout -q -- . ; git fetch -q origin main; git checkout -q -f -B publish origin/main; git checkout -q "$BUILT" -- "$V" topics.md
+            git commit -qm "Add $SLUG" || true; git push -q origin publish:main
+          fi
+          exit $CODE

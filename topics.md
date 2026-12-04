@@ -1,0 +1,7 @@
+# Topics already used (never repeat)
+- A cidade que não parava de dançar (1518)
+- A guerra do porco (1859)
+- A guerra que salvou a Torre de Pisa
+- O chocolate que inventou o micro-ondas
+- O exército que perdeu para pássaros (Emu War)
+- O soldado que era um urso (Wojtek)
