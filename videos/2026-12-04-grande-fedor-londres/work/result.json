@@ -1,0 +1,7 @@
+{
+ "commit": "40a4db989a3c11931dc76946e6002e9ca1904173",
+ "ok": true,
+ "stage": "video",
+ "log": "frame 300/1435  42 ms/frame\nframe 600/1435  41 ms/frame\nframe 900/1435  40 ms/frame\nframe 1200/1435  39 ms/frame\npicture done in 56 s\nmusic + 23 sound effects (47.8 s)\nvoice  gated RMS  -23.3 dBFS   peak   -6.2 dBFS   (unchanged)\nmusic  gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target -6.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.6 dB vs voice peak (cap -3.1)\nmix    peak   -5.6 dBFS  ->  videos/2026-12-04-grande-fedor-londres/work/mix.wav  (47.825 s)\n-rw-r--r-- 1 runner runner 17794287 Dec  4 14:04 videos/2026-12-04-grande-fedor-londres/work/final.mp4\n47.833333\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-04-grande-fedor-londres/final.mp4"
+}

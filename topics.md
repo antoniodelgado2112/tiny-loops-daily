@@ -6,3 +6,4 @@
 - O exército que perdeu para pássaros (Emu War)
 - O soldado que era um urso (Wojtek)
 - O míssil pilotado por pombos (Projeto Pombo, Skinner)
+- O Grande Fedor de Londres e os esgotos de Bazalgette (1858)
