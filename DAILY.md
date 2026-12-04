@@ -25,12 +25,12 @@ The duration is in `log`: outside 44-52 s, adjust the script and push again.
 `export default { music: { bpm: 96-126, key: 43-52 }, scenes: [ ...one per script line, same order ] }`
 
 Scene: `{ theme, place, cam, shake, flash, sfx, draw(s) {} }`
-- `theme`: day teal olive golden dusk night desert snow lab purple wood, or 7 colours `[skyTop, skyBottom, hill, trees, groundLight, groundDark, sun|null]`. `place`: hills (default) sea room road.
-- `cam: [[x, zoom], [x, zoom]]` glides over the scene. The visible width is ±540/zoom around x. Use zoom 1.1-1.6: characters must be big.
+- `theme`: day teal olive golden dusk night desert snow lab purple wood, or 7 colours `[skyTop, skyBottom, hill, trees, groundLight, groundDark, sun|null]`. `place`: hills (default), road, room, sea (open water), shore (land for x < 60, river or sea to the right ships float at y = 0).
+- `cam: [[x, zoom], [x, zoom]]` glides over the scene. Check both ends of the move: what matters must be whole in the first AND last frame. The visible width is ±540/zoom around x. Use zoom 1.1-1.6: characters must be big.
 - `shake: ["palavra"]`, `flash: "palavra"`, `sfx: [["thunk", "palavra"]]`. Sounds: whoosh thunk rumble crash scrape ting sting creak snap splash snore leaves brush dust laugh_hits.
 - Time everything to the narration with words of THAT line: `s.after("w")` true once spoken, `s.pop("w")` 0→1 with overshoot (scale things in), `s.ramp("w", sec)` smooth 0→1, `s.once("w", sec)` linear 0→1 for effects, `s.hop("w", px)` a jump, `s.since("w")` seconds, `s.at("w")` its time (for offsets), `s.t`, `s.u` (0→1 over the scene). A number of seconds works in place of a word.
 
-World: x = 0 centre, **y = 0 ground, negative y = up**. Keep the action between y = -900 and 60: the captions sit below.
+World: x = 0 centre, **y = 0 ground, negative y = up**. Keep the action between y = -900 and 60: the captions sit below, so never build walls, pits or cross-sections down there.
 The pieces are in `engine/lib.js` (read it, every function says what it takes): person, crowd, animal (13+ kinds), bird, ship, warship, house, sign, flag,
 table, crate, barrel, tent, cannon, paper, coin, bulb, bubble, arrow, smoke, burst, confetti, rain, snow, notes, zzz, steam, fire.
 **Draw the objects the story is about yourself** with rect, ell, poly, line, curve, arc, text and group: a generic prop kills the joke.

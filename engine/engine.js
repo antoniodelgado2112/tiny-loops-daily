@@ -61,9 +61,12 @@ const background = (theme, place, cam, t, seed) => {
       for (let r = 0; r < 12; r++) for (let i = -12; i < 12; i++) L.arc(i * 130 + (r % 2) * 65 + Math.sin(t + r) * 14, 46 + r * 68, 18, 3.6, 5.8, "rgba(225,243,255,.75)", 4);
       return;
     }
-    const q = g.createLinearGradient(0, 60, 0, 760); q.addColorStop(0, gl); q.addColorStop(1, gd); L.rect(-3000, 0, 6000, 2600, q, 0, 0); L.rect(-3000, 0, 6000, 62, place === "road" ? "#8a8580" : L.shade(gl, 1.08), 0, 0); L.line([[-3000, 0], [3000, 0]], L.INK, 4);
+    const q = g.createLinearGradient(0, 60, 0, 760); q.addColorStop(0, gl); q.addColorStop(1, gd); L.rect(-3000, 0, 6000, 2600, q, 0, 0); L.rect(-3000, 0, 6000, 62, place === "road" ? "#8a8580" : L.shade(gl, 1.08), 0, 0); L.line([[-3000, 0], [place === "shore" ? 60 : 3000, 0]], L.INK, 4);
     if (place === "room") for (let i = -12; i < 13; i++) L.line([[i * 130, 4], [i * 330, 1000]], "rgba(42,26,51,.16)", 4);
-    else for (let i = 0; i < 46; i++) L.ell((L.rnd(i + seed) - 0.5) * 3200, 80 + L.rnd(i + 31) * 620, 18 + 15 * L.rnd(i + 3), 8, "rgba(255,255,235,.26)", 0);
+    else if (place === "shore") { // land on the left (x < 60), water on the right
+      const w = night ? "#1d4468" : "#3f8fc6"; L.rect(60, 0, 4000, 2600, w, 0, 0); L.poly([[60, 0], [60, 2600], [34, 2600], [34, 0]], L.shade(gd, 0.8), 3); L.line([[60, 0], [4000, 0]], L.INK, 4);
+      for (let r = 0; r < 12; r++) for (let i = 1; i < 14; i++) L.arc(i * 130 + (r % 2) * 65 + Math.sin(t + r) * 14, 76 + r * 68, 18, 3.6, 5.8, "rgba(225,243,255,.75)", 4);
+    } else for (let i = 0; i < 46; i++) L.ell((L.rnd(i + seed) - 0.5) * 3200, 80 + L.rnd(i + 31) * 620, 18 + 15 * L.rnd(i + 3), 8, "rgba(255,255,235,.26)", 0);
   });
 };
 
