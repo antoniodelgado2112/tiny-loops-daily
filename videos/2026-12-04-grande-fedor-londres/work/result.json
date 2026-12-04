@@ -1,6 +1,7 @@
 {
- "commit": "d2acacce100122086bf9c73f935abd0dfe53699d",
+ "commit": "40a4db989a3c11931dc76946e6002e9ca1904173",
  "ok": true,
- "stage": "voice",
- "log": "47.8 s, 144 words, 15 scenes\n   1    0.1s  Em mil oitocentos e cinquenta e oito, Londres fedia tanto que o Parlamento quase fugiu.\n   2    4.9s  Todo o esgoto da cidade ia direto para o rio Tâmisa.\n   3    7.8s  E muita gente bebia a água desse mesmo rio.\n   4   10.4s  Aí veio um verão quentíssimo, e o rio baixou.\n   5   13.4s  O esgoto ficou cozinhando no sol.\n   6   15.6s  Quem tinha dinheiro, fugiu da cidade.\n   7   18.0s  Mas o Parlamento fica bem na beira do rio.\n   8   20.6s  Os políticos encharcaram as cortinas com cal clorada para segurar o cheiro.\n   9   24.5s  Não adiantou nada.\n  10   25.9s  Então, de nariz tapado, eles aprovaram a obra em tempo recorde.\n  11   29.9s  O engenheiro Bazalgette cavou túneis enormes de tijolo embaixo da cidade.\n  12   33.9s  O esgoto passou a ir para longe, rio abaixo.\n  13   36.9s  Só que todo mundo achava que doença vinha do cheiro.\n  14   39.9s  Na verdade, a cólera vinha da água suja.\n  15   42.5s  Ou seja: fizeram a obra pelo motivo errado, e mesmo assim salvaram Londres da cólera.\n"
+ "stage": "video",
+ "log": "frame 300/1435  42 ms/frame\nframe 600/1435  41 ms/frame\nframe 900/1435  40 ms/frame\nframe 1200/1435  39 ms/frame\npicture done in 56 s\nmusic + 23 sound effects (47.8 s)\nvoice  gated RMS  -23.3 dBFS   peak   -6.2 dBFS   (unchanged)\nmusic  gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target -6.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.6 dB vs voice peak (cap -3.1)\nmix    peak   -5.6 dBFS  ->  videos/2026-12-04-grande-fedor-londres/work/mix.wav  (47.825 s)\n-rw-r--r-- 1 runner runner 17794287 Dec  4 14:04 videos/2026-12-04-grande-fedor-londres/work/final.mp4\n47.833333\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-04-grande-fedor-londres/final.mp4"
 }
