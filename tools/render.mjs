@@ -1,5 +1,6 @@
 // node tools/render.mjs videos/<slug> sheet        -> work/sheet.jpg (3 stills per scene: start, middle, end)
 // node tools/render.mjs videos/<slug> still 120,300 -> work/still_0120.jpg ...
+// node tools/render.mjs videos/<slug> review       -> work/review*.jpg (the whole film, one frame every 2 s, 18 per sheet)
 // node tools/render.mjs videos/<slug> video        -> work/picture.mp4 (silent) + work/cues.json
 import http from "node:http"; import fs from "node:fs"; import path from "node:path";
 import { spawn } from "node:child_process"; import { fileURLToPath } from "node:url"; import { chromium } from "playwright";
@@ -21,9 +22,9 @@ const shot = async (f, q = 0.93, w = 1080) => { try { return Buffer.from((await 
 const ffmpeg = (args) => { const p = spawn("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["pipe", "inherit", "inherit"] }); p.done = new Promise((r) => p.on("close", r)); return p; };
 const feed = async (p, b) => { if (!p.stdin.write(b)) await new Promise((r) => p.stdin.once("drain", r)); };
 if (mode === "still") { for (const f of list.split(",")) fs.writeFileSync(path.join(work, `still_${f.padStart(4, "0")}.jpg`), await shot(+f)); console.log("stills written"); }
-else if (mode === "sheet") { // two scenes per row, 3 frames each
-  const fr = info.starts.flatMap((a, i) => { const b = info.starts[i + 1] ?? info.total; return [a + 4, (a + b) >> 1, b - 4]; });
-  const per = 18; for (let k = 0; k * per < fr.length; k++) { const part = fr.slice(k * per, (k + 1) * per), out = path.join(work, `sheet${k + 1}.jpg`), p = ffmpeg(["-f", "image2pipe", "-c:v", "mjpeg", "-i", "-", "-vf", `tile=6x${Math.ceil(part.length / 6)}:padding=6`, "-frames:v", "1", "-update", "1", "-q:v", "3", out]); for (const f of part) await feed(p, await shot(f, 0.9, 300)); p.stdin.end(); await p.done; console.log(`${out}: scenes ${k * 6 + 1}-${k * 6 + part.length / 3}, 3 frames each (start, middle, end), two scenes per row`); } }
+else if (mode === "sheet" || mode === "review") { // sheet: two scenes per row, 3 frames each. review: the whole film, one frame every 2 s
+  const fr = mode === "review" ? Array.from({ length: Math.ceil(info.total / 60) }, (_, k) => Math.min(info.total - 1, k * 60 + 30)) : info.starts.flatMap((a, i) => { const b = info.starts[i + 1] ?? info.total; return [a + 4, (a + b) >> 1, b - 4]; });
+  const per = 18; for (let k = 0; k * per < fr.length; k++) { const part = fr.slice(k * per, (k + 1) * per), out = path.join(work, `${mode}${k + 1}.jpg`), p = ffmpeg(["-f", "image2pipe", "-c:v", "mjpeg", "-i", "-", "-vf", `tile=6x${Math.ceil(part.length / 6)}:padding=6`, "-frames:v", "1", "-update", "1", "-q:v", "3", out]); for (const f of part) await feed(p, await shot(f, 0.9, 300)); p.stdin.end(); await p.done; console.log(mode === "review" ? `${out}: ${(part[0] / 30).toFixed(0)}-${(part.at(-1) / 30).toFixed(0)} s, one frame every 2 s` : `${out}: scenes ${k * 6 + 1}-${k * 6 + part.length / 3}, 3 frames each (start, middle, end), two scenes per row`); } }
 else { const t0 = Date.now(), p = ffmpeg(["-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", path.join(work, "picture.mp4")]);
   for (let f = 0; f < info.total; f++) { await feed(p, await shot(f)); if (f % 300 === 299) console.log(`frame ${f + 1}/${info.total}  ${((Date.now() - t0) / (f + 1)).toFixed(0)} ms/frame`); } p.stdin.end(); const c = await p.done; if (c) await stop(1, "ffmpeg failed"); console.log(`picture done in ${((Date.now() - t0) / 1000).toFixed(0)} s`); }
 if (errors.length) await stop(1, "STORY ERROR\n" + errors.join("\n"));

@@ -71,16 +71,45 @@ const background = (theme, place, cam, t, seed) => {
 };
 
 // ---------- captions (the word being spoken is yellow) ----------
+// Spoken numbers show as digits on screen: "mil novecentos e quarenta e quatro" -> "1944", "vinte e cinco mil" -> "25.000".
+// A lone small number stays a word ("dois pombos", "um navio"): only runs of 2+ number words, or a value >= 20, become digits.
+const NUM = { zero: 0, um: 1, uma: 1, dois: 2, duas: 2, "três": 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19,
+  vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, duzentas: 200, trezentos: 300, trezentas: 300, quatrocentos: 400, quatrocentas: 400,
+  quinhentos: 500, quinhentas: 500, seiscentos: 600, seiscentas: 600, setecentos: 700, setecentas: 700, oitocentos: 800, oitocentas: 800, novecentos: 900, novecentas: 900, mil: 1000, "milhão": 1e6, "milhões": 1e6 };
+const bare = (w) => w.toLowerCase().replace(/[^\p{L}]/gu, "");
+const digits = (ws) => {
+  const out = []; let i = 0;
+  while (i < ws.length) {
+    let j = i, total = 0, cur = 0, n = 0, last = i;
+    while (j < ws.length) {
+      const b = bare(ws[j].w), v = NUM[b];
+      if (v !== undefined) {
+        if (v === 1000 || v === 1e6) { total += (cur || 1) * v; cur = 0; } else cur += v;
+        n++; last = j; j++;
+        if (/[.,;:!?…]$/.test(ws[last].w)) break; // punctuation ends the number
+        if (bare(ws[j]?.w ?? "") === "e" && NUM[bare(ws[j + 1]?.w ?? "")] !== undefined) { j++; continue; }
+        if (NUM[bare(ws[j]?.w ?? "")] === undefined) break;
+      } else break;
+    }
+    const value = total + cur;
+    if (n >= 2 || (n === 1 && value >= 20)) {
+      const year = value >= 1000 && value < 2100 && value % 1000 !== 0; // years without a thousands dot
+      const txt = year ? String(value) : value.toLocaleString("pt-BR"), tail = ws[last].w.match(/[.,;:!?…"”]+$/)?.[0] ?? "";
+      out.push({ w: txt + tail, t0: ws[i].t0, t1: ws[last].t1 }); i = last + 1;
+    } else { out.push(ws[i]); i++; }
+  }
+  return out;
+};
 const groups = [];
 for (const l of lines) { let cur = []; const push = () => { if (cur.length) groups.push(cur); cur = []; };
-  for (const w of l.words) { if (cur.length && (cur.length >= 4 || [...cur, w].map((x) => x.w).join(" ").length > 20)) push(); cur.push(w); if (/[.,;:!?…]$/.test(w.w)) push(); } push(); }
+  for (const w of digits(l.words)) { if (cur.length && (cur.length >= 4 || [...cur, w].map((x) => x.w).join(" ").length > 20)) push(); cur.push(w); if (/[.,;:!?…]$/.test(w.w)) push(); } push(); }
 const captions = (t) => {
   let i = -1; for (let k = 0; k < groups.length; k++) if (t >= groups[k][0].t0 - 0.05) i = k;
   if (i < 0) return; const ws = groups[i], end = ws.at(-1).t1; if (t > end + 0.35 && !(groups[i + 1] && groups[i + 1][0].t0 - end < 0.5)) return;
   let size = 74; const set = () => (g.font = `700 ${size}px Poppins`); set(); const sp = () => size * 0.24;
   const width = () => ws.reduce((a, w) => a + g.measureText(w.w).width, 0) + sp() * (ws.length - 1); while (width() > 960) { size -= 2; set(); }
   let active = 0; ws.forEach((w, k) => { if (t >= w.t0 - 0.04) active = k; });
-  const p = L.clamp((t - ws[0].t0 + 0.05) / 0.1), y = 1496; g.save(); g.globalAlpha = 0.35 + 0.65 * p; g.translate(W / 2, y); g.scale(0.94 + 0.06 * p, 0.94 + 0.06 * p); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
+  const p = L.clamp((t - ws[0].t0 + 0.05) / 0.1), y = 1496; g.save(); g.globalAlpha = 1; g.translate(W / 2, y); // always fully opaque: a faded caption is unreadable on busy backgrounds g.scale(0.94 + 0.06 * p, 0.94 + 0.06 * p); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
   for (const pass of [0, 1]) { let x = -width() / 2; ws.forEach((w, k) => { if (!pass) { g.lineWidth = 22; g.strokeStyle = "#2b1636"; g.strokeText(w.w, x, 0); } else { g.fillStyle = k === active ? "#ffd84a" : "#fff"; g.fillText(w.w, x, 0); } x += g.measureText(w.w).width + sp(); }); }
   g.restore();
 };
