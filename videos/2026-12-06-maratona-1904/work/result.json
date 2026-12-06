@@ -1,0 +1,7 @@
+{
+ "commit": "790bb78ca1a13641b33820f841bf6b721c8660bf",
+ "ok": true,
+ "stage": "video",
+ "log": "frame 300/1469  60 ms/frame\nframe 600/1469  57 ms/frame\nframe 900/1469  55 ms/frame\nframe 1200/1469  55 ms/frame\npicture done in 80 s\nmusic + 27 sound effects (49.0 s)\nvoice  gated RMS  -23.4 dBFS   peak   -6.3 dBFS   (unchanged)\nmusic  gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target -6.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.7 dBFS  ->  videos/2026-12-06-maratona-1904/work/mix.wav  (48.972 s)\n-rw-r--r-- 1 runner runner 19859034 Dec  6 03:24 videos/2026-12-06-maratona-1904/work/final.mp4\n48.966016\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-06-maratona-1904/final.mp4"
+}
