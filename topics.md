@@ -1,4 +1,4 @@
-# Topics already used (never repeat)
+# Topics already used (never repeat). Add yours as: - Title (year) [Series]
 - A cidade que não parava de dançar (1518)
 - A guerra do porco (1859)
 - A guerra que salvou a Torre de Pisa

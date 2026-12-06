@@ -6,6 +6,12 @@ Read `videos/2026-12-06-maratona-1904/` (script.txt + story.js) first: it is the
 
 ## 1. Pick the topic
 - Not in `topics.md`, nor a close cousin of one there. Vary era and theme from the last entries.
+- **Every video belongs to one series** (name it in `topics.md` and `meta.json`). Rotate so no series runs two days in a row:
+  - **Animais na guerra**: animals in real wars or military projects (the pigeons, Wojtek, the emus).
+  - **Olimpíadas absurdas**: real absurd moments of the Olympics and big sports events.
+  - **Guerras ridículas**: wars, standoffs and battles with a ridiculous cause or outcome.
+  - **Erros que deram certo**: mistakes and accidents that ended up working (the Great Stink sewers, the microwave).
+  - **Leis e ideias absurdas**: real laws, trials, plans and inventions that sound made up.
 - True, with a physical cause and effect you can show, stakes that grow, and an ironic last line.
 - No living people, politics, gore, sexual content, brand mascots or logos. Deaths: skip the joke, keep it respectful.
 - Verify every claim with web searches (two independent sources). If sources disagree, leave the detail out. No viral legends as fact.
@@ -47,7 +53,9 @@ Fix: things cut off at the edges, characters overlapping or too small, floating 
 Do at least two rounds. To look closer: `node tools/render.mjs videos/<slug> still 120,300`.
 
 ## 4. `meta.json`, then build
-`{ "title": "O urso que foi soldado na Segunda Guerra 🐻 #shorts", "description": "2-3 frases + fontes + hashtags", "tags": ["história", ...], "facts": ["claim - source URL", ...] }`
+`{ "series": "Animais na guerra", "title": "O urso que virou soldado 🐻 #shorts", "description": "...", "comment": "...", "tags": ["história", ...], "facts": ["claim - source URL", ...] }`
+- description: first line `Série: <series>`, then 2-3 sentences, the sources, and hashtags including the series as one hashtag (#AnimaisNaGuerra).
+- comment: one short pt-BR question that invites a reply about the story, under 100 characters, no links ("Você teria coragem de beber essa água? 🤢").
 Title: **at most 55 characters including the emoji and #shorts**, curiosity without clickbait lies, true as written, one emoji, ends with #shorts.
 
 `bash tools/push.sh videos/<slug> "Video"`. Success = `ok: true` with a `video_url`. Otherwise fix what `log` says and push again.
