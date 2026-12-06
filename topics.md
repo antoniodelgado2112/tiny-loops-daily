@@ -7,3 +7,4 @@
 - O soldado que era um urso (Wojtek)
 - O míssil pilotado por pombos (Projeto Pombo, Skinner)
 - O Grande Fedor de Londres e os esgotos de Bazalgette (1858)
+- A maratona olímpica de 1904 em Saint Louis (Fred Lorz de carro, Thomas Hicks e estricnina)
