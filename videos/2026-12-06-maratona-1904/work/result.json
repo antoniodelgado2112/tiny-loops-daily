@@ -1,6 +1,7 @@
 {
- "commit": "cabc64ec74e03f3d9619403936f5dd06018315f8",
+ "commit": "790bb78ca1a13641b33820f841bf6b721c8660bf",
  "ok": true,
- "stage": "voice",
- "log": "49.0 s, 144 words, 15 scenes\n   1    0.1s  Na maratona olímpica de mil novecentos e quatro, o primeiro a chegar veio de carro.\n   2    4.5s  Foi em Saint Louis, num calor de mais de trinta graus.\n   3    7.8s  Os carros dos juízes levantavam nuvens de poeira.\n   4   10.8s  E água? Só um poço, no meio do caminho.\n   5   13.9s  Um cubano comeu maçãs de um pomar, passou mal e tirou um cochilo.\n   6   17.7s  Mesmo assim, terminou em quarto.\n   7   19.8s  Outro corredor foi perseguido por cachorros para fora do percurso.\n   8   23.4s  Já Fred Lorz teve cãibra e pegou carona num carro.\n   9   26.3s  O carro quebrou, e ele voltou a correr, descansado.\n  10   29.7s  Cruzou a linha em primeiro, e o público vibrou.\n  11   32.5s  Aí descobriram a carona, e ele foi desclassificado.\n  12   35.8s  O vencedor de verdade, Thomas Hicks, mal parava em pé.\n  13   39.4s  No caminho, a equipe deu para ele clara de ovo, conhaque e estricnina.\n  14   43.5s  Ele cruzou a linha carregado pelos braços.\n  15   46.1s  E a estricnina? É veneno de rato.\n"
+ "stage": "video",
+ "log": "frame 300/1469  60 ms/frame\nframe 600/1469  57 ms/frame\nframe 900/1469  55 ms/frame\nframe 1200/1469  55 ms/frame\npicture done in 80 s\nmusic + 27 sound effects (49.0 s)\nvoice  gated RMS  -23.4 dBFS   peak   -6.3 dBFS   (unchanged)\nmusic  gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target -6.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.7 dBFS  ->  videos/2026-12-06-maratona-1904/work/mix.wav  (48.972 s)\n-rw-r--r-- 1 runner runner 19859034 Dec  6 03:24 videos/2026-12-06-maratona-1904/work/final.mp4\n48.966016\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-06-maratona-1904/final.mp4"
 }
