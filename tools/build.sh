@@ -4,7 +4,7 @@ set -euo pipefail
 V="$1"; W="$V/work"; PY="$(command -v python3 || command -v python)"
 node tools/render.mjs "$V" video
 "$PY" tools/audio.py "$V"
-"$PY" tools/mix.py "$W/voice.flac" "$W/music.wav" "$W/sfx.wav" --out "$W/mix.wav"
+"$PY" tools/mix.py "$W/voice.flac" "$W/music.wav" "$W/sfx.wav" --out "$W/mix.wav" --music-ratio 0.4  # music 8 dB under the voice (owner found -6 dB slightly loud)
 I=$(ffmpeg -hide_banner -nostats -i "$W/mix.wav" -af ebur128 -f null - 2>&1 | awk '/Integrated loudness:/{f=1} f&&/I:/{print $2; exit}')
 G=$("$PY" -c "print(round(-14.5 - ($I), 2))")
 ffmpeg -v error -y -i "$W/picture.mp4" -i "$W/mix.wav" -map 0:v -map 1:a -c:v copy -af "volume=${G}dB,alimiter=limit=0.891:attack=5:release=60:level=false" -ar 48000 -c:a aac -b:a 192k -movflags +faststart -t "$("$PY" -c "import json;print(json.load(open('$W/timing.json'))['frames']/30)")" "$W/final.mp4"

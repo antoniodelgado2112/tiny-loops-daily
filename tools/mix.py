@@ -92,7 +92,7 @@ def main():
     write_wav(a.out, mix)
     rm, rs = gated_rms(m), gated_rms(s, rel_db=-20) if np.abs(s).max() > 0 else 1e-12
     print(f"voice  gated RMS {db(rv):6.1f} dBFS   peak {db(pv):6.1f} dBFS   (unchanged)")
-    print(f"music  gated RMS {db(rm):6.1f} dBFS   = {db(rm / rv):+5.1f} dB vs voice   (target -6.0)")
+    print(f"music  gated RMS {db(rm):6.1f} dBFS   = {db(rm / rv):+5.1f} dB vs voice   (target {db(a.music_ratio):+.1f})")
     print(f"sfx    gated RMS {db(rs):6.1f} dBFS   = {db(rs / rv):+5.1f} dB vs voice   (target <= -6.0)   peak {db(np.abs(s).max() / pv):+5.1f} dB vs voice peak (cap {db(a.sfx_peak):+.1f})")
     print(f"mix    peak {db(np.abs(mix).max()):6.1f} dBFS  ->  {a.out}  ({n / SR:.3f} s)")
 
