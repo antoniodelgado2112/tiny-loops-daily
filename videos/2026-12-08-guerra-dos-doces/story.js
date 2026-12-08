@@ -138,9 +138,10 @@ export default {
     // 12 president Santa Anna gives the leg a state funeral
     { theme: "dusk", cam: [[0, 1.25], [0, 1.35]], sfx: [["sting", "funeral"], ["thunk", "perna"]], draw(s) {
       mxFlag({ x: -360, pole: 520, w: 150, h: 94 });
-      president({ x: -200, face: s.after("funeral") ? "sad" : "smug", arms: ["down", s.after("funeral") ? 150 : "down"] });
+      if (s.after("presidente")) president({ x: -200, face: s.after("funeral") ? "sad" : "smug", arms: ["down", s.after("funeral") ? 150 : "down"] }); else santa({ x: -200, face: "neutral" });
+      if (s.after("presidente") && !s.after("fez")) group({ x: -170, y: -560, s: s.pop("presidente") }, () => bubble("PRESIDENTE", { y: 0, w: 340, size: 40 }));
       line([[-176, -100], [-176, -30]], "#c8935a", 10);
-      group({ x: 160, s: s.pop("funeral") }, () => { rect(-160, -90, 320, 90, "#2a2530", 6); coffin(0, -90, 1); flowers(-120, -90); flowers(130, -90, 0.9); });
+      group({ x: 160, s: s.pop("fez") }, () => { rect(-160, -90, 320, 90, "#2a2530", 6); coffin(0, -90, 1); flowers(-120, -90); flowers(130, -90, 0.9); });
       if (s.after("perna")) legPic(160, -230, 0.95 * s.pop("perna"));
     } },
     // 13 parade, poems and cannon salutes
@@ -158,7 +159,7 @@ export default {
       rider(lerp(-200, -800, run), { walk: 3.4, face: "scared", flip: true, sword: false });
       for (const [i, x] of [[0, 120], [1, 290]]) usSoldier({ x: lerp(x + 500, x, s.ramp("guerra", 1.2)), walk: s.after("pau") ? false : 3, face: s.after("pau") ? "laugh" : "angry", arms: ["down", i === 0 && s.after("pau") ? "up" : "out"], hold: i === 0 && s.after("pau") ? () => woodLeg(0, 100, 0.55 * s.pop("pau")) : null, seed: i + 3 });
       flag({ x: 380, pole: 480, w: 150, h: 94, stripes: ["#c8302c", "#fdf6e6", "#c8302c", "#fdf6e6", "#c8302c"], emblem: () => rect(0, 0, 60, 52, "#2f4fa0", 0, 0) });
-      if (!s.after("pau")) woodLeg(0, 0, 0.6, -80);
+      if (s.after("perdeu") && !s.after("pau")) woodLeg(lerp(-200, 0, s.ramp("perdeu", 0.5)), 0, 0.6, -80);
     } },
     // 15 it is in an American museum to this day
     { theme: "lab", place: "room", cam: [[0, 1.3], [0, 1.4]], sfx: [["ting", "museu"]], draw(s) {
@@ -169,7 +170,7 @@ export default {
     // 16 punchline: they won't give it back
     { theme: "purple", place: "room", cam: [[0, 1.4], [0, 1.5]], shake: ["devolvem"], sfx: [["thunk", "devolvem"], ["laugh_hits", "devolvem"]], draw(s) {
       officer({ x: -280, face: s.after("devolvem") ? "angry" : "sad", arms: ["down", "out"], seed: 9 });
-      person({ x: 230, h: 320, coat: "#4a6aa8", trim: "#e8c45a", pants: "#2a3050", hat: ["cap", "#2a3a6a"], face: "smug", flip: true, arms: ["hold", "hold"], hold: () => woodLeg(-10, 120, 0.55), seed: 5 });
+      person({ x: 230, h: 320, coat: "#4a6aa8", trim: "#e8c45a", pants: "#2a3050", hat: ["cap", "#2a3a6a"], face: "smug", flip: true, arms: ["hold", "hold"], hold: () => woodLeg(-10, 40, 0.45), seed: 5 });
       group({ x: 10, y: -540, s: s.pop("devolvem") * 1.2, r: -8 }, () => { rect(-140, -60, 280, 120, "#fdf6e6", 12, 8); text("NÃO", 0, 4, 80, "#c8302c"); });
     } },
   ],
