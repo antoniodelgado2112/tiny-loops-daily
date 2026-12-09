@@ -101,17 +101,18 @@ export default {
       fleming({ x: -220, h: 330, face: fail ? "sad" : s.after("batizou") ? "smile" : "neutral", arms: fail ? [70, 70] : ["down", "point"] });
     } },
     // 7 years later, in Oxford, a team decides to make the medicine
-    { theme: "day", place: "hills", cam: [[-30, 1.22], [-10, 1.26]], sfx: [["ting", "oxford"], ["thunk", "fabricar"]], draw(s) {
-      group({ x: -290 }, () => { rect(-150, -420, 300, 420, "#d9c9a3", 4); for (const k of [-120, 0, 120]) { rect(k - 22, -520, 44, 110, "#d9c9a3", 3); poly([[k - 28, -520], [k + 28, -520], [k, -610]], "#8a7a5a"); } for (const k of [-90, 0, 90]) rect(k - 24, -330, 48, 100, "#4a6d94", 20, 3); rect(-40, -150, 80, 150, "#6b4528", 30); });
-      sign(["OXFORD"], { x: -60, w: 210, post: 100 });
+    { theme: "day", place: "hills", cam: [[-50, 1.2], [-40, 1.22]], sfx: [["ting", "oxford"], ["thunk", "fabricar"]], draw(s) {
+      group({ x: -310 }, () => { rect(-150, -420, 300, 420, "#d9c9a3", 4); for (const k of [-120, 0, 120]) { rect(k - 22, -520, 44, 110, "#d9c9a3", 3); poly([[k - 28, -520], [k + 28, -520], [k, -610]], "#8a7a5a"); } for (const k of [-90, 0, 90]) rect(k - 24, -330, 48, 100, "#4a6d94", 20, 3); rect(-40, -150, 80, 150, "#6b4528", 30); });
+      sign(["OXFORD"], { x: -70, w: 190, post: 100 });
       const go = s.after("fabricar");
-      for (const [i, sx] of [[0, 80], [1, 200], [2, 320]]) scientist({ x: sx, h: 300 + (i === 1 ? 20 : 0), seed: i + 4, hair: ["#5b3a26", "#2d2430", "#b9772f"][i], moustache: i === 0 ? "#5b3a26" : null, long: i === 2, face: go ? "laugh" : "smile", arms: go ? ["cheer", "cheer"] : ["down", "hip"], jump: s.hop(s.at("fabricar") + i * 0.1, 40) });
+      for (const [i, sx] of [[0, 60], [1, 165], [2, 270]]) scientist({ x: sx, h: 300 + (i === 1 ? 20 : 0), seed: i + 4, hair: ["#5b3a26", "#2d2430", "#b9772f"][i], moustache: i === 0 ? "#5b3a26" : null, long: i === 2, face: go ? "laugh" : "smile", arms: go ? ["cheer", "cheer"] : ["down", "hip"], jump: s.hop(s.at("fabricar") + i * 0.1, 40) });
     } },
     // 8 mould grown in bedpans, bathtubs and milk churns
-    { theme: "lab", place: "room", cam: [[0, 1.3], [10, 1.34]], sfx: [["thunk", "comadres"], ["thunk", "banheiras"], ["ting", "latões"]], draw(s) {
-      group({ x: -250, s: s.pop("comadres") * 0.8, flip: true }, () => bedpan(0, 0, 1, s.ramp(s.at("comadres") + 0.2, 0.6)));
-      group({ x: 50, y: -10, s: s.pop("banheiras") * 0.72 }, () => tub(0, 0, 1, s.ramp(s.at("banheiras") + 0.2, 0.6)));
-      group({ x: 300, s: s.pop("latões") * 0.95 }, () => churn(0, 0, 1, s.ramp(s.at("leite") + 0.1, 0.6)));
+    { theme: "lab", place: "room", cam: [[0, 1.32], [0, 1.36]], sfx: [["thunk", "comadres"], ["thunk", "banheiras"], ["ting", "latões"]], draw(s) {
+      table({ x: -250, w: 260, h: 150 });
+      group({ x: -290, y: -158, s: s.pop("comadres") * 0.72 }, () => bedpan(0, 0, 1, s.ramp(s.at("comadres") + 0.2, 0.6)));
+      group({ x: 45, s: s.pop("banheiras") * 0.72 }, () => tub(0, 0, 1, s.ramp(s.at("banheiras") + 0.2, 0.6)));
+      group({ x: 300, s: s.pop("latões") * 0.9 }, () => churn(0, 0, 1, s.ramp(s.at("leite") + 0.1, 0.6)));
       if (!s.after("comadres")) group({ x: 0, y: -380, s: s.pop("cultivaram") }, () => fuzz(0, 0, 170));
     } },
     // 9 first patient, a policeman, gets better within days
