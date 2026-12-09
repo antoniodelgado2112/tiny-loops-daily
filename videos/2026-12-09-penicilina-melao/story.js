@@ -96,7 +96,8 @@ export default {
     { theme: "lab", place: "room", cam: [[-20, 1.4], [-30, 1.45]], shake: ["purificar"], sfx: [["ting", "penicilina"], ["crash", "purificar"]], draw(s) {
       table({ x: 130, w: 340, h: 150 });
       const fail = s.after("purificar");
-      group({ x: 130, y: -162, s: s.pop("penicilina") * 1.1 }, () => flask({ liquid: fail ? "#8a8a5a" : "#e8c45a", label: "PENICILINA" }));
+      group({ x: 130, y: -162, s: 1.1 }, () => flask({ liquid: fail ? "#8a8a5a" : "#e8c45a", label: s.after("penicilina") ? "PENICILINA" : "?" }));
+      burst(130, -260, s.once("penicilina", 0.4), 0.45);
       if (fail) { smoke(130, -440, clamp(s.since("purificar") / 1.4), 0.6, "120,120,90"); }
       fleming({ x: -220, h: 330, face: fail ? "sad" : s.after("batizou") ? "smile" : "neutral", arms: fail ? [70, 70] : ["down", "point"] });
     } },
@@ -105,7 +106,8 @@ export default {
       group({ x: -310 }, () => { rect(-150, -420, 300, 420, "#d9c9a3", 4); for (const k of [-120, 0, 120]) { rect(k - 22, -520, 44, 110, "#d9c9a3", 3); poly([[k - 28, -520], [k + 28, -520], [k, -610]], "#8a7a5a"); } for (const k of [-90, 0, 90]) rect(k - 24, -330, 48, 100, "#4a6d94", 20, 3); rect(-40, -150, 80, 150, "#6b4528", 30); });
       sign(["OXFORD"], { x: -70, w: 190, post: 100 });
       const go = s.after("fabricar");
-      for (const [i, sx] of [[0, 60], [1, 165], [2, 270]]) scientist({ x: sx, h: 300 + (i === 1 ? 20 : 0), seed: i + 4, hair: ["#5b3a26", "#2d2430", "#b9772f"][i], moustache: i === 0 ? "#5b3a26" : null, long: i === 2, face: go ? "laugh" : "smile", arms: go ? ["cheer", "cheer"] : ["down", "hip"], jump: s.hop(s.at("fabricar") + i * 0.1, 40) });
+      const inn = s.ramp(0, 2.0);
+      for (const [i, sx] of [[0, 60], [1, 165], [2, 270]]) scientist({ x: sx + (1 - inn) * 420, walk: inn < 1 ? 2.2 : false, flip: inn < 1, h: 300 + (i === 1 ? 20 : 0), seed: i + 4, hair: ["#5b3a26", "#2d2430", "#b9772f"][i], moustache: i === 0 ? "#5b3a26" : null, long: i === 2, face: go ? "laugh" : "smile", arms: go ? ["cheer", "cheer"] : ["down", "hip"], jump: s.hop(s.at("fabricar") + i * 0.1, 40) });
     } },
     // 8 mould grown in bedpans, bathtubs and milk churns
     { theme: "lab", place: "room", cam: [[0, 1.32], [0, 1.36]], sfx: [["thunk", "comadres"], ["thunk", "banheiras"], ["ting", "latões"]], draw(s) {

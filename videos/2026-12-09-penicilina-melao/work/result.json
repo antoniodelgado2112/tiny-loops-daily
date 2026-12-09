@@ -1,7 +1,7 @@
 {
- "commit": "18cca49b6b092fd83131b657d0c8726233f6611a",
+ "commit": "4949a059ccd7239cf7777920cf261dad25fea96c",
  "ok": true,
  "stage": "video",
- "log": "frame 300/1505  57 ms/frame\nframe 600/1505  53 ms/frame\nframe 900/1505  52 ms/frame\nframe 1200/1505  50 ms/frame\nframe 1500/1505  51 ms/frame\npicture done in 78 s\nmusic + 31 sound effects (50.2 s)\nvoice  gated RMS  -23.2 dBFS   peak   -6.2 dBFS   (unchanged)\nmusic  gated RMS  -31.2 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.2 dB vs voice peak (cap -3.1)\nmix    peak   -5.4 dBFS  ->  videos/2026-12-09-penicilina-melao/work/mix.wav  (50.170 s)\n-rw-r--r-- 1 runner runner 16573633 Dec  9 11:23 videos/2026-12-09-penicilina-melao/work/final.mp4\n50.166016\nQA OK\n",
+ "log": "frame 300/1505  55 ms/frame\nframe 600/1505  52 ms/frame\nframe 900/1505  51 ms/frame\nframe 1200/1505  50 ms/frame\nframe 1500/1505  50 ms/frame\npicture done in 77 s\nmusic + 31 sound effects (50.2 s)\nvoice  gated RMS  -23.2 dBFS   peak   -6.2 dBFS   (unchanged)\nmusic  gated RMS  -31.2 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.2 dB vs voice peak (cap -3.1)\nmix    peak   -5.4 dBFS  ->  videos/2026-12-09-penicilina-melao/work/mix.wav  (50.170 s)\n-rw-r--r-- 1 runner runner 16594156 Dec  9 11:26 videos/2026-12-09-penicilina-melao/work/final.mp4\n50.166016\nQA OK\n",
  "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-09-penicilina-melao/final.mp4"
 }
