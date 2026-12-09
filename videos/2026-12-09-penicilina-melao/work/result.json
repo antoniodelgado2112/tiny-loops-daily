@@ -1,6 +1,7 @@
 {
- "commit": "9de8e66dcfb13727095a5f61cdd0f5e860a3fafe",
+ "commit": "18cca49b6b092fd83131b657d0c8726233f6611a",
  "ok": true,
- "stage": "voice",
- "log": "50.2 s, 142 words, 15 scenes\n   1    0.1s  Um cientista bagunceiro saiu de férias e voltou com o primeiro antibiótico.\n   2    4.1s  Era Alexander Fleming, em Londres, em mil novecentos e vinte e oito.\n   3    7.9s  Ele tinha largado placas de bactérias na bancada.\n   4   10.7s  Na volta, uma delas estava coberta de mofo.\n   5   13.6s  E, em volta do mofo, as bactérias tinham morrido.\n   6   16.9s  Ele batizou a substância de penicilina, mas não conseguiu purificar.\n   7   20.7s  Anos depois, em Oxford, uma equipe resolveu fabricar o remédio.\n   8   24.9s  Cultivaram o mofo em comadres, banheiras e latões de leite.\n   9   28.3s  O primeiro paciente, um policial, melhorou em poucos dias.\n  10   32.1s  Mas tinha tão pouco remédio que tiravam de volta da urina dele.\n  11   35.5s  Não bastou, e o policial não resistiu.\n  12   38.3s  A busca foi parar nos Estados Unidos, atrás de um mofo mais forte.\n  13   42.3s  O campeão apareceu em Peoria, num melão mofado.\n  14   45.2s  Ele fazia seis vezes mais penicilina.\n  15   47.7s  O herói da medicina era um melão podre.\n"
+ "stage": "video",
+ "log": "frame 300/1505  57 ms/frame\nframe 600/1505  53 ms/frame\nframe 900/1505  52 ms/frame\nframe 1200/1505  50 ms/frame\nframe 1500/1505  51 ms/frame\npicture done in 78 s\nmusic + 31 sound effects (50.2 s)\nvoice  gated RMS  -23.2 dBFS   peak   -6.2 dBFS   (unchanged)\nmusic  gated RMS  -31.2 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.2 dB vs voice peak (cap -3.1)\nmix    peak   -5.4 dBFS  ->  videos/2026-12-09-penicilina-melao/work/mix.wav  (50.170 s)\n-rw-r--r-- 1 runner runner 16573633 Dec  9 11:23 videos/2026-12-09-penicilina-melao/work/final.mp4\n50.166016\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-09-penicilina-melao/final.mp4"
 }
