@@ -1,7 +1,7 @@
 {
- "duration": 50.476979166666666,
+ "duration": 50.169979166666664,
  "fps": 30,
- "frames": 1514,
+ "frames": 1505,
  "lines": [
   {
    "text": "Um cientista bagunceiro saiu de férias e voltou com o primeiro antibiótico.",
@@ -744,47 +744,47 @@
    ]
   },
   {
-   "text": "Milhões de vidas salvas por um melão podre.",
+   "text": "O herói da medicina era um melão podre.",
    "words": [
     {
-     "w": "Milhões",
+     "w": "O",
      "t0": 47.704,
-     "t1": 48.143
+     "t1": 47.825
     },
     {
-     "w": "de",
-     "t0": 48.154,
-     "t1": 48.231
+     "w": "herói",
+     "t0": 47.836,
+     "t1": 48.088
     },
     {
-     "w": "vidas",
-     "t0": 48.242,
-     "t1": 48.516
+     "w": "da",
+     "t0": 48.099,
+     "t1": 48.187
     },
     {
-     "w": "salvas",
-     "t0": 48.527,
-     "t1": 48.899
+     "w": "medicina",
+     "t0": 48.198,
+     "t1": 48.68
     },
     {
-     "w": "por",
-     "t0": 48.91,
-     "t1": 49.053
+     "w": "era",
+     "t0": 48.691,
+     "t1": 48.79
     },
     {
      "w": "um",
-     "t0": 49.064,
-     "t1": 49.13
+     "t0": 48.801,
+     "t1": 48.834
     },
     {
      "w": "melão",
-     "t0": 49.141,
-     "t1": 49.448
+     "t0": 48.845,
+     "t1": 49.13
     },
     {
      "w": "podre.",
-     "t0": 49.459,
-     "t1": 49.777
+     "t0": 49.141,
+     "t1": 49.47
     }
    ]
   }
