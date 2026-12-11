@@ -1,6 +1,7 @@
 {
- "commit": "27c5d4ee599dfd5aa5d2e267fa0ed0a46a1f1dce",
+ "commit": "9464be7f2a759db76b92d54c9f525fd3f1c6165f",
  "ok": true,
- "stage": "voice",
- "log": "50.5 s, 136 words, 16 scenes\n   1    0.1s  A Inglaterra quis construir um porta-aviões feito de gelo.\n   2    3.1s  Na Segunda Guerra, submarinos alemães afundavam navios longe dos aviões.\n   3    7.8s  O inventor Geoffrey Pyke propôs uma pista de gelo flutuante.\n   4   11.3s  Só que gelo puro racha à toa.\n   5   13.3s  Então misturaram água com polpa de madeira e congelaram.\n   6   16.4s  Ficou muito mais duro, e derretia bem devagar.\n   7   19.3s  Ganhou até o nome do inventor: pykrete.\n   8   22.1s  O almirante Mountbatten levou um pedaço para Churchill.\n   9   25.1s  Churchill adorou e mandou fazer um protótipo.\n  10   27.5s  No Canadá, fizeram num lago um modelo de mil toneladas.\n  11   30.9s  Um motorzinho mantinha tudo congelado.\n  12   33.3s  Numa demonstração, um tiro estilhaçou um bloco de gelo comum.\n  13   36.9s  No pykrete, a bala ricocheteou e passou raspando pelos chefes.\n  14   40.7s  O navio de verdade teria mais de dois milhões de toneladas.\n  15   44.3s  Mas precisava de aço demais, e acabou cancelado.\n  16   47.7s  O modelo levou três verões para derreter.\n"
+ "stage": "video",
+ "log": "frame 300/1515  26 ms/frame\nframe 600/1515  27 ms/frame\nframe 900/1515  26 ms/frame\nframe 1200/1515  26 ms/frame\nframe 1500/1515  26 ms/frame\npicture done in 40 s\nmusic + 37 sound effects (50.5 s)\nvoice  gated RMS  -23.0 dBFS   peak   -6.3 dBFS   (unchanged)\nmusic  gated RMS  -31.0 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.1 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.4 dB vs voice peak (cap -3.1)\nmix    peak   -3.8 dBFS  ->  videos/2026-12-11-porta-avioes-de-gelo/work/mix.wav  (50.495 s)\n-rw-r--r-- 1 runner runner 15680372 Dec 11 11:21 videos/2026-12-11-porta-avioes-de-gelo/work/final.mp4\n50.500000\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-11-porta-avioes-de-gelo/final.mp4"
 }
