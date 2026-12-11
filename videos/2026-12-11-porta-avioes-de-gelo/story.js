@@ -72,10 +72,10 @@ export default {
     { theme: "dusk", place: "sea", cam: [[0, 1.1], [-20, 1.15]], shake: ["afundavam"], sfx: [["splash", "submarinos"], ["crash", "afundavam"], ["whoosh", "aviões"]], draw(s) {
       const hit = s.after("afundavam"), sk = s.ramp("afundavam", 1.6);
       freighter({ x: 260, s: 0.85, r: hit ? -14 * sk : 0, sink: sk * 0.5 });
-      sub({ x: lerp(-520, -230, s.ramp(0, 1.2)), s: 0.85 });
+      sub({ x: lerp(-330, -220, s.ramp(0, 1.2)), s: 0.85 });
       if (s.after("submarinos") && !hit) { const u = s.ramp(s.at("submarinos") + 0.3, Math.max(0.3, s.at("afundavam") - s.at("submarinos") - 0.3)); line([[-60, 30], [lerp(-60, 140, u), 30]], "rgba(255,255,255,.8)", 8); }
       if (hit) { burst(180, -80, s.once("afundavam", 0.6), 0.8, "#ff8a3a"); smoke(180, -160, (s.since("afundavam") * 0.5) % 1, 0.8, "70,70,80"); }
-      if (s.after("aviões")) { const u = s.ramp("aviões", 1.2); group({ x: lerp(-520, -300, u), y: -720 }, () => { plane({ s: 0.75, flip: u > 0.6, r: u > 0.6 ? -8 : 6 }); }); group({ x: -300, y: -880, s: s.pop(s.at("aviões") + 0.5) }, () => bubble("?", { x: 0, y: 0, w: 120, size: 70 })); }
+      if (s.after("aviões")) { const u = s.ramp("aviões", 1.2); group({ x: lerp(-480, -280, u), y: -640 }, () => { plane({ s: 1, flip: u > 0.6, r: u > 0.6 ? -8 : 6 }); }); group({ x: -300, y: -880, s: s.pop(s.at("aviões") + 0.5) }, () => bubble("?", { x: 0, y: 0, w: 120, size: 70 })); }
     } },
     // 3 Pyke has the idea
     { theme: "wood", place: "room", cam: [[0, 1.3], [20, 1.4]], sfx: [["ting", "propôs"], ["brush", "pista"]], draw(s) {
@@ -96,7 +96,7 @@ export default {
     // 5 water + wood pulp, frozen
     { theme: "lab", place: "room", cam: [[0, 1.3], [10, 1.35]], sfx: [["splash", "água"], ["dust", "polpa"], ["ting", "congelaram"]], draw(s) {
       const fr = s.ramp("congelaram", 0.6);
-      group({ x: 0 }, () => { rect(-150, -170, 300, 170, "#8f99a6", 12); rect(-136, -150, 272, 30, fr > 0.5 ? PYK : "#7fb7e0", 4, 0); });
+      group({ x: 0 }, () => { rect(-150, -170, 300, 170, "#8f99a6", 12); rect(-136, -156, 272, 70, fr > 0.5 ? PYK : "#7fb7e0", 4, 0); if (fr > 0.5) for (let i = 0; i < 10; i++) ell(-120 + rnd(i) * 240, -140 + rnd(i + 4) * 40, 6, 3, "#9a7448", 0); });
       group({ x: -220, y: -260 + 0, r: s.after("água") ? -60 * s.ramp("água", 0.4) : 0 }, () => { rect(-50, -40, 100, 100, "#6f7884", 10); ell(0, -40, 50, 12, "#7fb7e0", 3); });
       if (s.after("água") && !s.after("polpa")) for (let i = 0; i < 4; i++) ell(-170 + i * 20, -240 + ((s.t * 300 + i * 30) % 90), 10, 14, "#7fb7e0", 2);
       group({ x: 250, y: 0 }, () => { curve([[-80, 0], [-90, -140], [-40, -200], [40, -200], [90, -140], [80, 0]], INK, 4, "#c99a5b"); text("POLPA", 0, -90, 40, "#3d2618", 150); });
@@ -122,11 +122,11 @@ export default {
     } },
     // 8 Mountbatten brings a block to Churchill
     { theme: "wood", place: "room", cam: [[0, 1.12], [20, 1.16]], sfx: [["creak", 0.3], ["thunk", "pedaço"], ["ting", "Churchill"]], draw(s) {
-      table({ x: 280, w: 300 });
-      churchill({ x: 280, y: 0, face: s.after("Churchill") ? "shock" : "neutral", arms: ["down", "hold"], hold: cigar, flip: true });
-      const x = lerp(-420, -110, s.ramp(0, 1.6)), walking = s.t < 1.6;
+      table({ x: 400, w: 200 });
+      churchill({ x: 230, y: 0, face: s.after("Churchill") ? "shock" : "neutral", arms: ["down", "hold"], hold: cigar, flip: true });
+      const x = lerp(-300, -110, s.ramp(0, 1.6)), walking = s.t < 1.6;
       mountbatten({ x, walk: walking ? 2 : false, face: "smug", arms: ["hold", "hold"] });
-      group({ x: x + 50, y: -150, s: 0.42 }, () => block({ w: 200, h: 150, c: PYK, speck: true }));
+      group({ x: x + 50, y: -95, s: 0.42 }, () => block({ w: 200, h: 150, c: PYK, speck: true }));
       if (s.after("Churchill")) group({ x: 230, y: -520, s: s.pop("Churchill") }, () => bubble("?!", { x: 0, y: 0, w: 140, size: 64, flip: true }));
     } },
     // 9 Churchill loves it, orders a prototype
@@ -134,7 +134,7 @@ export default {
       churchill({ x: -180, face: s.after("adorou") ? "laugh" : "smile", arms: s.after("mandou") ? ["hold", 120] : ["hold", "down"], hold: cigar });
       table({ x: 180, w: 300 });
       paper({ x: 180, y: -142, w: 250, h: 170, lines: ["PROTÓTIPO"], r: -2 });
-      stamp("APROVADO", 180, -250, s.ramp("mandou", 0.15), "#2f8a4a", 330);
+      stamp("APROVADO", 180, -175, s.ramp("mandou", 0.15), "#2f8a4a", 300);
     } },
     // 10 a 1000-ton model on a Canadian lake
     { theme: "snow", place: "shore", cam: [[120, 1.15], [180, 1.2]], sfx: [["splash", "lago"], ["thunk", "toneladas"]], draw(s) {
@@ -148,35 +148,35 @@ export default {
     { theme: "golden", place: "shore", cam: [[200, 1.4], [230, 1.5]], sfx: [["creak", "motorzinho"], ["ting", "congelado"]], draw(s) {
       sun(-60, -760, 1);
       model({ x: 300, y: 30, s: 1.3 });
-      group({ x: 170, y: -240, s: s.pop("motorzinho") * 0.55 }, () => { motor({ t: s.t }); smoke(-26, -80, (s.t * 0.8) % 1, 0.25, "90,90,100"); });
+      group({ x: 120, y: -290, s: s.pop("motorzinho") * 1.0 }, () => { motor({ t: s.t }); smoke(-26, -80, (s.t * 0.8) % 1, 0.25, "90,90,100"); });
       if (s.after("congelado")) for (let i = 0; i < 4; i++) flake(220 + i * 70, -160 - Math.abs(Math.sin(s.t * 2 + i)) * 40, 0.7 * s.pop("congelado"));
       steam(420, -300, 0.8);
-      person({ x: 0, coat: "#6b4a30", hat: ["cap", "#4a3b2a"], face: "scared", arms: [40, "point"], r: Math.sin(s.t * 3) * 3 });
+      person({ x: -60, coat: "#6b4a30", hat: ["cap", "#4a3b2a"], face: "scared", arms: [40, "point"], r: Math.sin(s.t * 3) * 3 });
     } },
     // 12 demonstration: a shot shatters plain ice
     { theme: "wood", place: "room", cam: [[0, 1.2], [30, 1.25]], shake: ["estilhaçou"], flash: "tiro", sfx: [["snap", "tiro"], ["crash", "estilhaçou"]], draw(s) {
       officer({ x: -330, face: "smug", arms: ["down", "point"], hold: pistol });
       table({ x: 250, w: 260 });
       if (!s.after("estilhaçou")) block({ x: 250, y: -142, w: 180, h: 150 });
-      else for (let i = 0; i < 9; i++) { const u = s.once("estilhaçou", 0.9), a = -0.3 - rnd(i) * 2.6; poly([[0, -30], [30, 0], [0, 26]].map(([px, py]) => [250 + px + Math.cos(a) * 260 * u, -220 + py + Math.sin(a) * 200 * u + u * u * 160]), ICE, 3); }
+      else for (let i = 0; i < 9; i++) { const u = s.once("estilhaçou", 0.9), a = -0.3 - rnd(i) * 2.6; poly([[-24 - rnd(i + 2) * 20, -20], [20, -30 - rnd(i + 5) * 20], [30 + rnd(i + 7) * 14, 14], [-10, 28]].map(([px, py]) => [250 + px + Math.cos(a) * 280 * u, -220 + py + Math.sin(a) * 220 * u + u * u * 180]), ICE, 3); }
       if (s.after("tiro") && !s.after("estilhaçou")) { const u = s.once("tiro", 0.2); line([[-240, -180], [lerp(-240, 170, u), -200]], "#ffd84a", 6); }
       burst(-245, -180, s.once("tiro", 0.3), 0.3, "#ffb13a");
       if (s.after("gelo")) group({ x: 250, y: -470, s: s.pop("gelo") }, () => bubble("GELO", { x: 0, y: 0, w: 200 }));
     } },
     // 13 pykrete: the bullet bounces back past the chiefs
-    { theme: "wood", place: "room", cam: [[0, 1.15], [0, 1.2]], sfx: [["snap", "pykrete"], ["ting", "ricocheteou"], ["whoosh", "raspando"]], draw(s) {
-      table({ x: 340, w: 220 });
-      block({ x: 340, y: -142, w: 170, h: 140, c: PYK, speck: true });
+    { theme: "wood", place: "room", cam: [[0, 1.28], [0, 1.32]], sfx: [["snap", "pykrete"], ["ting", "ricocheteou"], ["whoosh", "raspando"]], draw(s) {
+      table({ x: 280, w: 200 });
+      block({ x: 280, y: -142, w: 170, h: 140, c: PYK, speck: true });
       const jump = (k) => s.hop(s.at("raspando") + k * 0.08, 90, 0.5);
-      for (let i = 0; i < 3; i++) officer({ x: -360 + i * 170, h: 290, seed: i + 2, flip: false, face: s.after("raspando") ? "scared" : "neutral", jump: jump(i), arms: s.after("raspando") ? ["up", "up"] : ["down", "down"], moustache: i === 1 ? null : "#5a3b26", coat: ["#5a6248", "#1f2a48", "#3f5a7a"][i], hat: ["cap", ["#5a6248", "#f4f4f4", "#3f5a7a"][i]] });
-      if (s.after("ricocheteou")) { const u = s.once("ricocheteou", 1.0), x = lerp(250, -560, u), y = -200 + Math.sin(u * 9) * 60 - u * 40; ell(x, y, 12, 8, "#ffd84a", 3); line([[x + 30, y], [x + 90, y + 6]], "rgba(255,255,255,.7)", 6); }
-      burst(255, -200, s.once("ricocheteou", 0.3), 0.3, "#fff");
+      for (let i = 0; i < 3; i++) officer({ x: -320 + i * 150, h: 300, seed: i + 2, flip: false, face: s.after("raspando") ? "scared" : "neutral", jump: jump(i), arms: s.after("raspando") ? ["up", "up"] : ["down", "down"], moustache: i === 1 ? null : "#5a3b26", coat: ["#5a6248", "#1f2a48", "#3f5a7a"][i], hat: ["cap", ["#5a6248", "#f4f4f4", "#3f5a7a"][i]] });
+      if (s.after("ricocheteou")) { const u = s.once("ricocheteou", 1.0), x = lerp(200, -520, u), y = -200 + Math.sin(u * 9) * 70 - u * 60; for (let k = 1; k < 4; k++) line([[x + 20, y + (k - 2) * 12], [x + 60 + k * 30, y + (k - 2) * 12]], "rgba(255,255,255,.85)", 6); ell(x, y, 22, 14, "#ffd84a", 4); }
+      burst(200, -200, s.once("ricocheteou", 0.3), 0.4, "#fff");
     } },
     // 14 the real ship: over two million tons
     { theme: "day", place: "sea", cam: [[-200, 1.1], [120, 1.1]], sfx: [["rumble", "navio"], ["thunk", "milhões"]], draw(s) {
       group({ x: 0, s: 1 }, () => { carrier({ x: 0, y: 0, s: 1.55, planes: 0 }); });
       for (let i = 0; i < 4; i++) plane({ x: -560 + i * 300, y: -300, s: 0.7 });
-      group({ x: -120, y: -30 }, () => { const w = (x, y, k) => group({ x, y, s: k }, () => { poly([[-90, -30], [90, -30], [70, 10], [-70, 10]], STEEL); rect(-30, -70, 50, 40, "#8f99a6", 4); }); w(-560, 40, 0.8); });
+      group({ x: -120, y: -30 }, () => { const w = (x, y, k) => group({ x, y, s: k }, () => { poly([[-90, -30], [90, -30], [70, 10], [-70, 10]], STEEL); rect(-30, -70, 50, 40, "#8f99a6", 4); }); w(lerp(-60, 160, s.u), 40, 1.1); });
       if (s.after("milhões")) group({ x: lerp(-200, 120, s.u), y: -720, s: s.pop("milhões") }, () => { rect(-230, -56, 460, 112, "#3a3a44", 18, 5); text("2.000.000 t", 0, 4, 60, "#fff", 420); });
     } },
     // 15 too much steel: cancelled
@@ -192,7 +192,7 @@ export default {
       const k = 1 - 0.75 * s.ramp("três", s.dur - s.at("três"));
       model({ x: 330, y: 30, s: 1.1, k, roof: false });
       for (let i = 0; i < 3; i++) { const p = s.pop(s.at("três") + i * 0.45); if (p > 0) sun(0 + i * 210, -700, 0.85 * p); }
-      person({ x: -60, coat: "#6b4a30", hat: ["straw", "#e8c45a"], face: s.after("derreter") ? "shock" : "sleep", arms: ["down", s.after("derreter") ? "up" : "hold"], hold: () => { ell(10, -10, 16, 16, "#c8302c"); }, r: s.after("derreter") ? 0 : -6 });
+      person({ x: -60, coat: "#6b4a30", hat: ["straw", "#e8c45a"], face: s.after("derreter") ? "shock" : "sleep", arms: ["down", s.after("derreter") ? "up" : "hold"], hold: () => { poly([[-10, -6], [12, -6], [1, 34]], "#d9a35a", 3); ell(1, -14, 16, 14, "#f2a0b3", 3); }, r: s.after("derreter") ? 0 : -6 });
       if (!s.after("derreter")) zzz(-20, -360, 0.9);
       steam(330, -140 * k - 40, 0.9);
     } },
