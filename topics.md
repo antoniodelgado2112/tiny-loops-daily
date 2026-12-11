@@ -10,3 +10,4 @@
 - A maratona olímpica de 1904 em Saint Louis (Fred Lorz de carro, Thomas Hicks e estricnina)
 - A Guerra dos Doces, França contra México, e a perna de Santa Anna (1838) [Guerras ridículas]
 - A penicilina: o mofo de Fleming, as comadres de Oxford e o melão de Peoria (1928-1943) [Erros que deram certo]
+- O porta-aviões de gelo: Projeto Habakkuk e o pykrete (1942-1943) [Leis e ideias absurdas]
