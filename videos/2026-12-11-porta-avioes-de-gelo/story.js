@@ -1,4 +1,4 @@
-import { person, crowd, sign, table, paper, bulb, bubble, burst, smoke, steam, snow, zzz, text, rect, ell, line, poly, arc, curve, group, lerp, wob, rnd, shade, INK } from "../../engine/lib.js";
+import { smooth, person, crowd, sign, table, paper, bulb, bubble, burst, smoke, steam, snow, zzz, text, rect, ell, line, poly, arc, curve, group, lerp, wob, rnd, shade, INK } from "../../engine/lib.js";
 
 const ICE = "#d9f1fb", ICE2 = "#a9d8ee", PYK = "#d8c7a4", STEEL = "#77818f";
 
@@ -168,16 +168,16 @@ export default {
       table({ x: 280, w: 200 });
       block({ x: 280, y: -142, w: 170, h: 140, c: PYK, speck: true });
       const jump = (k) => s.hop(s.at("raspando") + k * 0.08, 90, 0.5);
-      for (let i = 0; i < 3; i++) officer({ x: -320 + i * 150, h: 300, seed: i + 2, flip: false, face: s.after("raspando") ? "scared" : "neutral", jump: jump(i), arms: s.after("raspando") ? ["up", "up"] : ["down", "down"], moustache: i === 1 ? null : "#5a3b26", coat: ["#5a6248", "#1f2a48", "#3f5a7a"][i], hat: ["cap", ["#5a6248", "#f4f4f4", "#3f5a7a"][i]] });
-      if (s.after("ricocheteou")) { const u = s.once("ricocheteou", 1.0), x = lerp(200, -520, u), y = -200 + Math.sin(u * 9) * 70 - u * 60; for (let k = 1; k < 4; k++) line([[x + 20, y + (k - 2) * 12], [x + 60 + k * 30, y + (k - 2) * 12]], "rgba(255,255,255,.85)", 6); ell(x, y, 22, 14, "#ffd84a", 4); }
+      for (let i = 0; i < 3; i++) officer({ x: -320 + i * 150, h: 300, seed: i + 2, flip: false, face: s.after("raspando") ? "scared" : s.after("ricocheteou") ? "shock" : "neutral", look: s.after("ricocheteou") ? 0.6 : -0.6, jump: jump(i), arms: s.after("raspando") ? ["up", "up"] : ["down", "down"], moustache: i === 1 ? null : "#5a3b26", coat: ["#5a6248", "#1f2a48", "#3f5a7a"][i], hat: ["cap", ["#5a6248", "#f4f4f4", "#3f5a7a"][i]] });
+      if (s.after("ricocheteou")) { const u = s.once("ricocheteou", 1.0), x = lerp(200, -560, smooth(u)), y = -200 + Math.sin(u * 9) * 70 - u * 60; for (let k = 1; k < 4; k++) line([[x + 20, y + (k - 2) * 12], [x + 60 + k * 30, y + (k - 2) * 12]], "rgba(255,255,255,.85)", 6); ell(x, y, 22, 14, "#ffd84a", 4); burst(x, y, 0.3, 0.25, "#fff"); }
       burst(200, -200, s.once("ricocheteou", 0.3), 0.4, "#fff");
     } },
     // 14 the real ship: over two million tons
-    { theme: "day", place: "sea", cam: [[-200, 1.1], [120, 1.1]], sfx: [["rumble", "navio"], ["thunk", "milhões"]], draw(s) {
+    { theme: "day", place: "sea", cam: [[-150, 1.5], [60, 0.82]], sfx: [["rumble", "navio"], ["thunk", "milhões"]], draw(s) {
       group({ x: 0, s: 1 }, () => { carrier({ x: 0, y: 0, s: 1.55, planes: 0 }); });
       for (let i = 0; i < 4; i++) plane({ x: -560 + i * 300, y: -300, s: 0.7 });
       group({ x: -120, y: -30 }, () => { const w = (x, y, k) => group({ x, y, s: k }, () => { poly([[-90, -30], [90, -30], [70, 10], [-70, 10]], STEEL); rect(-30, -70, 50, 40, "#8f99a6", 4); }); w(lerp(-60, 160, s.u), 40, 1.1); });
-      if (s.after("milhões")) group({ x: lerp(-200, 120, s.u), y: -720, s: s.pop("milhões") }, () => { rect(-230, -56, 460, 112, "#3a3a44", 18, 5); text("2.000.000 t", 0, 4, 60, "#fff", 420); });
+      if (s.after("milhões")) group({ x: lerp(-150, 60, s.u), y: -820, s: s.pop("milhões") * 1.4 }, () => { rect(-230, -56, 460, 112, "#3a3a44", 18, 5); text("2.000.000 t", 0, 4, 60, "#fff", 420); });
     } },
     // 15 too much steel: cancelled
     { theme: "lab", place: "room", cam: [[0, 1.2], [0, 1.28]], shake: ["cancelado"], sfx: [["thunk", "aço"], ["thunk", "demais"], ["sting", "cancelado"]], draw(s) {
