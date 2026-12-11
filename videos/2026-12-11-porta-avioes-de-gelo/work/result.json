@@ -1,7 +1,7 @@
 {
- "commit": "9464be7f2a759db76b92d54c9f525fd3f1c6165f",
+ "commit": "bcd0781416d6d31595a9f58364a1b29d63a84655",
  "ok": true,
  "stage": "video",
- "log": "frame 300/1515  26 ms/frame\nframe 600/1515  27 ms/frame\nframe 900/1515  26 ms/frame\nframe 1200/1515  26 ms/frame\nframe 1500/1515  26 ms/frame\npicture done in 40 s\nmusic + 37 sound effects (50.5 s)\nvoice  gated RMS  -23.0 dBFS   peak   -6.3 dBFS   (unchanged)\nmusic  gated RMS  -31.0 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.1 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.4 dB vs voice peak (cap -3.1)\nmix    peak   -3.8 dBFS  ->  videos/2026-12-11-porta-avioes-de-gelo/work/mix.wav  (50.495 s)\n-rw-r--r-- 1 runner runner 15680372 Dec 11 11:21 videos/2026-12-11-porta-avioes-de-gelo/work/final.mp4\n50.500000\nQA OK\n",
+ "log": "frame 300/1515  37 ms/frame\nframe 600/1515  36 ms/frame\nframe 900/1515  36 ms/frame\nframe 1200/1515  36 ms/frame\nframe 1500/1515  36 ms/frame\npicture done in 55 s\nmusic + 37 sound effects (50.5 s)\nvoice  gated RMS  -23.0 dBFS   peak   -6.3 dBFS   (unchanged)\nmusic  gated RMS  -31.0 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.1 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.4 dB vs voice peak (cap -3.1)\nmix    peak   -3.8 dBFS  ->  videos/2026-12-11-porta-avioes-de-gelo/work/mix.wav  (50.495 s)\n-rw-r--r-- 1 runner runner 15923185 Dec 11 11:24 videos/2026-12-11-porta-avioes-de-gelo/work/final.mp4\n50.500000\nQA OK\n",
  "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-11-porta-avioes-de-gelo/final.mp4"
 }
