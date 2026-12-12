@@ -170,7 +170,7 @@ export default {
       const y = s.after("cinco") ? "1945" : s.after("mil") ? "1944" : "1943";
       calendar(160, -480, y, 1.15, "PRONTO");
       officer({ x: -200, face: s.after("cinco") ? "angry" : "neutral", arms: s.after("cinco") ? ["hip", "hip"] : ["down", "point"] });
-      burst(160, -460, s.once("cinco", 0.4), 0.8);
+      burst(-200, -560, s.once("cinco", 0.4), 0.5, "#ff8a5a");
     } },
     // 15 two million dollars, cancelled
     { theme: "wood", place: "room", cam: [[0, 1.3], [0, 1.35]], shake: ["cancelaram"], sfx: [["ting", "dólares"], ["thunk", "cancelaram"]], draw(s) {
