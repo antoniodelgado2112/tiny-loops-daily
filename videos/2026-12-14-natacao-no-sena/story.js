@@ -76,15 +76,15 @@ export default {
       group({ x: 250, y: -360, s: s.pop("piscina") }, () => { rect(-170, -60, 340, 120, "#fdf6e6", 10); text(ok ? "RIO SENA" : "PISCINA", 0, 4, 56, ok ? "#2f6aa3" : INK, 300); if (ok) { line([[-150, -12], [150, -12]], "rgba(0,0,0,0)", 1); } });
       if (s.after("piscina") && !ok) { /* nothing yet */ }
       if (ok) { line([[180, -370], [480, -290]], "#c8302c", 0); }
-      swimmer({ x: lerp(380, 430, s.u), y: 10, s: 0.7, t: s.t, cap: "#e8c45a", suit: "#7a2230" });
+      swimmer({ x: lerp(320, 380, s.u), y: 10, s: 0.6, t: s.t, cap: "#e8c45a", suit: "#7a2230" });
       surface(60, 1400, s.t);
       if (ok) burst(250, -360, s.once("Sena", 0.5), 0.6);
     } },
     // 3 swum downstream: times too fast
     { theme: "teal", place: "shore", cam: [[80, 1.25], [140, 1.3]], shake: ["rápidos"], sfx: [["whoosh", "abaixo"], ["ting", "rápidos"]], draw(s) {
       judge({ x: -160, face: s.after("rápidos") ? "shock" : "neutral", arms: ["down", "hold"], hold: () => stopwatch(30, -10, 0.45, s.t * 25) });
-      const sx = lerp(360, 470, s.ramp("abaixo", 2.2));
-      swimmer({ x: sx, y: 10, s: 0.7, t: s.t * 1.6, cap: "#e8c45a", suit: "#7a2230", mood: "smile" });
+      const sx = lerp(320, 410, s.ramp("abaixo", 2.2));
+      swimmer({ x: sx, y: 10, s: 0.6, t: s.t * 1.6, cap: "#e8c45a", suit: "#7a2230", mood: "smile" });
       surface(60, 1500, s.t);
       const cu = s.ramp("abaixo", 0.6); for (let i = 0; i < 3; i++) { const ax = 180 + ((s.t * 220 + i * 170) % 520); arrow3(ax, 50, cu); }
       if (s.after("rápidos")) group({ x: 60, y: -600, s: s.pop("rápidos") }, () => bubble("RÁPIDO DEMAIS!", { y: 0, w: 380, size: 44 }));
