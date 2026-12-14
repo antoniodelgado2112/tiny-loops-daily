@@ -1,7 +1,7 @@
 {
- "commit": "3e412fd565fbe3777ae5fe66151d15c0e8bde3dd",
+ "commit": "046ab5c49a46e1f064f056f9d3c6644bd84329c9",
  "ok": true,
  "stage": "video",
- "log": "frame 300/1480  32 ms/frame\nframe 600/1480  34 ms/frame\nframe 900/1480  33 ms/frame\nframe 1200/1480  32 ms/frame\npicture done in 49 s\nmusic + 31 sound effects (49.3 s)\nvoice  gated RMS  -23.1 dBFS   peak   -6.4 dBFS   (unchanged)\nmusic  gated RMS  -31.1 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.8 dBFS  ->  videos/2026-12-14-natacao-no-sena/work/mix.wav  (49.339 s)\n-rw-r--r-- 1 runner runner 16528891 Dec 14 11:22 videos/2026-12-14-natacao-no-sena/work/final.mp4\n49.333333\nQA OK\n",
+ "log": "frame 300/1480  43 ms/frame\nframe 600/1480  43 ms/frame\nframe 900/1480  42 ms/frame\nframe 1200/1480  41 ms/frame\npicture done in 61 s\nmusic + 31 sound effects (49.3 s)\nvoice  gated RMS  -23.1 dBFS   peak   -6.4 dBFS   (unchanged)\nmusic  gated RMS  -31.1 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.8 dBFS  ->  videos/2026-12-14-natacao-no-sena/work/mix.wav  (49.339 s)\n-rw-r--r-- 1 runner runner 16477314 Dec 14 11:25 videos/2026-12-14-natacao-no-sena/work/final.mp4\n49.333333\nQA OK\n",
  "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-14-natacao-no-sena/final.mp4"
 }
