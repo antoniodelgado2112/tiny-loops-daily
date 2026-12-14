@@ -12,3 +12,4 @@
 - A penicilina: o mofo de Fleming, as comadres de Oxford e o melão de Peoria (1928-1943) [Erros que deram certo]
 - O porta-aviões de gelo: Projeto Habakkuk e o pykrete (1942-1943) [Leis e ideias absurdas]
 - Os morcegos-bomba: Projeto X-Ray e o incêndio da base de Carlsbad (1942-1944) [Animais na guerra]
+- A natação olímpica no rio Sena: obstáculos com barcos e o mergulhador que nadou em círculos (1900) [Olimpíadas absurdas]
