@@ -1,0 +1,7 @@
+{
+ "commit": "201dc168cb023e6b171abdcb9f333b81a2019837",
+ "ok": true,
+ "stage": "video",
+ "log": "frame 300/1537  54 ms/frame\nframe 600/1537  53 ms/frame\nframe 900/1537  52 ms/frame\nframe 1200/1537  51 ms/frame\nframe 1500/1537  51 ms/frame\npicture done in 79 s\nmusic + 33 sound effects (51.2 s)\nvoice  gated RMS  -23.4 dBFS   peak   -5.7 dBFS   (unchanged)\nmusic  gated RMS  -31.3 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.4 dB vs voice peak (cap -3.1)\nmix    peak   -5.7 dBFS  ->  videos/2026-12-15-imposto-da-barba/work/mix.wav  (51.229 s)\n-rw-r--r-- 1 runner runner 17411247 Dec 15 11:24 videos/2026-12-15-imposto-da-barba/work/final.mp4\n51.233008\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-15-imposto-da-barba/final.mp4"
+}

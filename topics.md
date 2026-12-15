@@ -13,3 +13,4 @@
 - O porta-aviões de gelo: Projeto Habakkuk e o pykrete (1942-1943) [Leis e ideias absurdas]
 - Os morcegos-bomba: Projeto X-Ray e o incêndio da base de Carlsbad (1942-1944) [Animais na guerra]
 - A natação olímpica no rio Sena: obstáculos com barcos e o mergulhador que nadou em círculos (1900) [Olimpíadas absurdas]
+- O imposto sobre a barba do czar Pedro, o Grande: navalha na festa, moedinha da barba e o carpinteiro que guardou a barba para o caixão (1698) [Leis e ideias absurdas]
