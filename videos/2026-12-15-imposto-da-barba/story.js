@@ -122,9 +122,9 @@ export default {
       if (s.after("vez")) group({ x: -40, y: -600, s: s.pop("vez") }, () => bubble("DE NOVO?", { x: 0, y: 0, w: 280, size: 40 }));
     } },
     // 10 close-up of the beard token
-    { theme: "wood", place: "room", cam: [[0, 1.4], [0, 1.5]], sfx: [["ting", "moedinha"], ["brush", "barba"]], draw(s) {
+    { theme: "wood", place: "room", cam: [[0, 1.4], [0, 1.5]], sfx: [["ting", "recebia"], ["brush", "barba"]], draw(s) {
       table({ x: 0, w: 640, h: 120 });
-      token(0, -360, s.pop("moedinha") * 1.3, 0, s.ramp("barba", 0.5));
+      token(0, -360, s.pop("recebia") * (s.after("moedinha") ? 1.3 + 0.1 * s.hop("moedinha", 1) : 1.1), 0, s.ramp("barba", 0.5));
       if (s.after("barba")) burst(0, -360, s.once("barba", 0.5), 1.3, "rgba(255,216,74,.5)");
     } },
     // 11 the token flips: "money taken"
