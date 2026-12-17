@@ -58,8 +58,8 @@ export default {
     } },
     // 4 two militias
     { theme: "golden", cam: [[-20, 1.15], [20, 1.18]], sfx: [["rumble", "mil"], ["thunk", "seiscentos"]], draw(s) {
-      for (let i = 0; i < 4; i++) group({ s: s.pop(s.at("mil") + i * 0.12) }, () => musketMan({ x: -400 + i * 95, h: 270 + rnd(i) * 30, seed: i + 1, face: "angry", aim: 55 }));
-      tag("MICHIGAN", -260, -440, MI, 0.9 * s.pop("Michigan"));
+      for (let i = 0; i < 4; i++) group({ s: i < 2 ? 1 : s.pop(s.at("mil") + (i - 2) * 0.12) }, () => musketMan({ x: -400 + i * 95, h: 270 + rnd(i) * 30, seed: i + 1, face: s.after("mil") ? "angry" : "neutral", aim: 55 }));
+      tag("MICHIGAN", -260, -440, MI, 0.9);
       for (let i = 0; i < 3; i++) group({ s: s.pop(s.at("seiscentos") + i * 0.12) }, () => ohio({ x: 170 + i * 100, h: 260 + rnd(i + 4) * 30, flip: true, seed: i + 6, face: "angry", arms: ["down", "hold"], hold: musket(55) }));
       tag("OHIO", 270, -440, OH, 0.9 * s.pop("Ohio"));
     } },
