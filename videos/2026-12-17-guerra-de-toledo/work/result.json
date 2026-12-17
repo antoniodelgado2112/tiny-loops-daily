@@ -1,6 +1,7 @@
 {
- "commit": "b32e0eb9c2b7d81fdaef45fa581b7d353f1093b1",
+ "commit": "f4c997e82024389447d13041fc38fef70a26dcac",
  "ok": true,
- "stage": "voice",
- "log": "50.1 s, 150 words, 15 scenes\n   1    0.1s  Dois estados americanos foram à guerra por causa de um mapa errado.\n   2    3.6s  Ohio e Michigan disputavam a faixa onde fica Toledo, em mil oitocentos e trinta e cinco.\n   3    8.5s  Um mapa antigo pôs a ponta do lago Michigan ao norte demais.\n   4   12.0s  Michigan juntou uns mil homens armados. Ohio, uns seiscentos.\n   5   16.6s  Na única batalha, Michigan atirou para o alto, e ninguém se machucou.\n   6   20.5s  Mas prendeu nove topógrafos de Ohio que mediam a fronteira.\n   7   23.9s  O único sangue da guerra veio de um canivete.\n   8   26.4s  Um xerife de Michigan foi prender um dos Stickney, uma família de Toledo.\n   9   30.3s  O filho do major puxou o canivete e furou o xerife.\n  10   33.4s  O nome do filho era Two: dois, em inglês.\n  11   36.4s  O irmão mais velho se chamava One.\n  12   38.5s  No fim, o Congresso deu Toledo para Ohio.\n  13   41.3s  Michigan ganhou de consolação uma península gelada, chamada de inútil.\n  14   45.4s  Anos depois, acharam cobre e ferro lá.\n  15   48.0s  Perder a guerra deu lucro.\n"
+ "stage": "video",
+ "log": "frame 300/1502  30 ms/frame\nframe 600/1502  31 ms/frame\nframe 900/1502  31 ms/frame\nframe 1200/1502  31 ms/frame\nframe 1500/1502  31 ms/frame\npicture done in 47 s\nmusic + 27 sound effects (50.1 s)\nvoice  gated RMS  -23.4 dBFS   peak   -6.4 dBFS   (unchanged)\nmusic  gated RMS  -31.4 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.0 dB vs voice peak (cap -3.1)\nmix    peak   -5.9 dBFS  ->  videos/2026-12-17-guerra-de-toledo/work/mix.wav  (50.054 s)\n-rw-r--r-- 1 runner runner 17795140 Dec 17 11:20 videos/2026-12-17-guerra-de-toledo/work/final.mp4\n50.066016\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-17-guerra-de-toledo/final.mp4"
 }
