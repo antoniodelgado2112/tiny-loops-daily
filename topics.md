@@ -14,3 +14,4 @@
 - Os morcegos-bomba: Projeto X-Ray e o incêndio da base de Carlsbad (1942-1944) [Animais na guerra]
 - A natação olímpica no rio Sena: obstáculos com barcos e o mergulhador que nadou em círculos (1900) [Olimpíadas absurdas]
 - O imposto sobre a barba do czar Pedro, o Grande: navalha na festa, moedinha da barba e o carpinteiro que guardou a barba para o caixão (1698) [Leis e ideias absurdas]
+- A Guerra de Toledo, Ohio contra Michigan: o mapa errado, o canivete de Two Stickney e a península do cobre (1835-1836) [Guerras ridículas]
