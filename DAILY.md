@@ -1,26 +1,35 @@
 # Make today's Tiny Loops video
 
-You make one original 45-50 s vertical cartoon in **Brazilian Portuguese** about a true, surprising story. Flat 2D, seen from the
+You make one original **30-35 s** vertical cartoon in **Brazilian Portuguese** about a true, surprising story. Flat 2D, seen from the
 side, karaoke captions (automatic), narrated by a synthetic voice. Nobody can answer questions during the run: decide and go on.
-Read `videos/2026-12-06-maratona-1904/` (script.txt + story.js) first: it is the reference for hook, pace and ending.
+Read `videos/2026-12-06-maratona-1904/` (script.txt + story.js) first: it is the reference for the hook and the ending (it is longer than today's target).
+
+**Why the rules below (channel numbers, Dec 2026):** only ~50% of viewers keep watching past the first seconds, the average view is
+~26 s, and almost nobody comes back. So: win the first 3 seconds, tell the story in 30-35 s with something new every 2-3 s,
+and make every video an episode of a series people want to follow.
 
 ## 1. Pick the topic
 - Not in `topics.md`, nor a close cousin of one there. Vary era and theme from the last entries.
-- **Every video belongs to one series** (name it in `topics.md` and `meta.json`). Rotate so no series runs two days in a row:
+- **Every video belongs to one series** (name it in `topics.md` and `meta.json`). Rotate so no series runs two days in a row.
+  Its episode number = the lines of that series in `topics.md` before yours, plus one:
   - **Animais na guerra**: animals in real wars or military projects (the pigeons, Wojtek, the emus).
   - **Olimpíadas absurdas**: real absurd moments of the Olympics and big sports events.
   - **Guerras ridículas**: wars, standoffs and battles with a ridiculous cause or outcome.
   - **Erros que deram certo**: mistakes and accidents that ended up working (the Great Stink sewers, the microwave).
   - **Leis e ideias absurdas**: real laws, trials, plans and inventions that sound made up.
 - True, with a physical cause and effect you can show, stakes that grow, and an ironic last line.
+- Pick stories whose absurd outcome is **one picture** (a car winning a marathon, pigeons steering a missile): that picture is your first frame.
+- Short enough to tell in 30-35 s: one twist and two or three escalations. A story that needs a long explanation is the wrong story.
 - No living people, politics, gore, sexual content, brand mascots or logos. Deaths: skip the joke, keep it respectful.
 - Verify every claim with web searches (two independent sources). If sources disagree, leave the detail out. No viral legends as fact.
 - Never copy another creator's script or shots.
 
 ## 2. Script: `videos/YYYY-MM-DD-slug/script.txt`
-Slug: lowercase letters, digits and hyphens only. 13-16 lines, 125-145 words. **One line = one scene.**
-- **Line 1 states the absurd outcome itself**, the thing a viewer would repeat to a friend ("o primeiro a chegar veio de carro"). Never open on a date, a place or the setup: they come in line 2 or later.
-- **Stack the absurd beats**: every 2-3 lines something new and stranger happens ("e piora"). One long explanation is a weak spot.
+Slug: lowercase letters, digits and hyphens only. **10-12 lines, 85-100 words. One line = one scene**, at most 11 words per line (about 3 s each).
+- **Line 1 is the hook, at most 12 words, and states the absurd outcome itself**, the thing a viewer would repeat to a friend ("o primeiro a chegar veio de carro"). It must be finished within 3 seconds. Never open on a date, a place, a name, "você sabia" or the setup: they come in line 2 or later.
+- **Line 2 opens a question the viewer needs answered** ("Mas o pior ainda estava por vir", "E ele não estava trapaceando sozinho"): give the reason to stay, not the background.
+- **Stack the absurd beats**: every 2 lines something new and stranger happens ("e piora"). No line is pure background: context rides inside a beat. Cut every detail the twist does not need.
+- **No outro**: no "inscreva-se", no "e você?", no moral. The video ends on the punchline, so it loops straight back to the hook.
 - **The last line is a punchline of 8 words or fewer**, funny or shocking, never wistful or explanatory ("É veneno de rato.").
 - Assume the viewer knows nothing: name who people are in a few words and give the one piece of context the twist needs.
 - **Brazilian Portuguese only**: você, "tinha que", "a gente", gerund ("estava correndo"). Never pt-PT forms ("estava a correr", "carrega-as", "partilhar", "retira-se", "Irão"), and avoid words with a sexual meaning in Brazil ("gozar", "rapariga").
@@ -29,10 +38,14 @@ Slug: lowercase letters, digits and hyphens only. 13-16 lines, 125-145 words. **
 
 Add the topic to `topics.md`, then get the voice:
 `bash tools/push.sh videos/<slug> "Script"` (repeat while it says STILL BUILDING). If `ok` is false, read `log`, fix, push again.
-The duration is in `log`: outside 44-52 s, adjust the script and push again.
+The duration is in `log`: outside 29-36 s, adjust the script and push again (cut beats, never speed up the voice).
 
 ## 3. Pictures: `story.js`
-`export default { music: { bpm: 96-126, key: 43-52 }, scenes: [ ...one per script line, same order ] }`
+`export default { hook: "VEIO DE CARRO", music: { bpm: 108-126, key: 43-52 }, scenes: [ ...one per script line, same order ] }`
+- `hook`: 1-4 words in Portuguese, shown big at the top of the first scene from frame 0, for people scrolling with the sound off. The twist itself, not a teaser ("VEIO DE CARRO", "MÍSSIL DE POMBOS"). Digits are fine here.
+- **Scene 1 must show the absurd outcome in its very first frame**: the subject is already big and on screen at frame 0, no establishing shot, no empty landscape, nothing that only fades or pops in later. Keep the top of scene 1 free for the hook: nothing above y = -650.
+- **Something changes every 1.5-2 s** in every scene (a pop, a hop, a shake, a new prop, a camera push), on the key words of the line. A scene where the picture holds still for its whole line is a bug.
+- The episode badge (series name and number) is drawn at the very top by the engine from scene 2 on: keep faces and text out of the top 220 px.
 
 Scene: `{ theme, place, cam, shake, flash, sfx, draw(s) {} }`
 - `theme`: day teal olive golden dusk night desert snow lab purple wood, or 7 colours `[skyTop, skyBottom, hill, trees, groundLight, groundDark, sun|null]`. `place`: hills (default), road, room, sea (open water), shore (land for x < 60, river or sea to the right ships float at y = 0).
@@ -50,12 +63,14 @@ Every scene: one clear idea, something changes on the key word, never two simila
 
 Check it: `npm i && node tools/render.mjs videos/<slug> sheet`, then look at every `work/sheet*.jpg` (3 frames per scene).
 Fix: things cut off at the edges, characters overlapping or too small, floating feet, unreadable text, empty frames, a scene where nothing happens.
-Do at least two rounds. To look closer: `node tools/render.mjs videos/<slug> still 120,300`.
+Check the first frame of scene 1 on its own (`still 0`): it must read as the joke without sound. Do at least two rounds. To look closer: `node tools/render.mjs videos/<slug> still 120,300`.
 
 ## 4. `meta.json`, then build
-`{ "series": "Animais na guerra", "title": "O urso que virou soldado 🐻 #shorts", "description": "...", "comment": "...", "tags": ["história", ...], "facts": ["claim - source URL", ...] }`
-- description: first line `Série: <series>`, then 2-3 sentences, the sources, and hashtags including the series as one hashtag (#AnimaisNaGuerra).
+`{ "series": "Animais na guerra", "episode": 4, "title": "O urso que virou soldado 🐻 #shorts", "description": "...", "comment": "...", "tags": ["história", ...], "facts": ["claim - source URL", ...] }`
+- episode: the series episode number from step 1 (a whole number). The engine shows it and, on the last scene, "SIGA · EP. N+1 ... EM BREVE".
+- description: first line `Série: <series> · episódio <N>`, then 2-3 sentences, the sources, and hashtags including the series as one hashtag (#AnimaisNaGuerra).
 - comment: one short pt-BR question that invites a reply about the story, under 100 characters, no links ("Você teria coragem de beber essa água? 🤢").
+  Every third episode or so, ask instead which story of the series they want next ("Qual guerra ridícula a gente conta no próximo episódio?").
 Title: **at most 55 characters including the emoji and #shorts**, curiosity without clickbait lies, true as written, one emoji, ends with #shorts.
 
 `bash tools/push.sh videos/<slug> "Video"`. Success = `ok: true` with a `video_url`. Otherwise fix what `log` says and push again.
@@ -64,4 +79,4 @@ Only a video that passed this build may be published.
 ## 5. Final review (always, after the build)
 `node tools/render.mjs videos/<slug> review`, then look at every `work/review*.jpg` (the whole film, one frame every 2 s) as a viewer with the sound off.
 Fix and rebuild if you see: an object that looks modern in an old story, a caption you cannot read, a frame where the subject is cut off or missing,
-two neighbouring frames that look the same, a scene where the picture contradicts the narration. Then schedule.
+two neighbouring frames that look the same, a scene where the picture contradicts the narration, a first frame that does not show the twist. Then schedule.

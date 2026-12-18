@@ -1,13 +1,13 @@
 # Topics already used (never repeat). Add yours as: - Title (year) [Series]
 - A cidade que não parava de dançar (1518)
-- A guerra do porco (1859)
+- A guerra do porco (1859) [Guerras ridículas]
 - A guerra que salvou a Torre de Pisa
-- O chocolate que inventou o micro-ondas
-- O exército que perdeu para pássaros (Emu War)
-- O soldado que era um urso (Wojtek)
-- O míssil pilotado por pombos (Projeto Pombo, Skinner)
-- O Grande Fedor de Londres e os esgotos de Bazalgette (1858)
-- A maratona olímpica de 1904 em Saint Louis (Fred Lorz de carro, Thomas Hicks e estricnina)
+- O chocolate que inventou o micro-ondas [Erros que deram certo]
+- O exército que perdeu para pássaros (Emu War) [Animais na guerra]
+- O soldado que era um urso (Wojtek) [Animais na guerra]
+- O míssil pilotado por pombos (Projeto Pombo, Skinner) [Animais na guerra]
+- O Grande Fedor de Londres e os esgotos de Bazalgette (1858) [Erros que deram certo]
+- A maratona olímpica de 1904 em Saint Louis (Fred Lorz de carro, Thomas Hicks e estricnina) [Olimpíadas absurdas]
 - A Guerra dos Doces, França contra México, e a perna de Santa Anna (1838) [Guerras ridículas]
 - A penicilina: o mofo de Fleming, as comadres de Oxford e o melão de Peoria (1928-1943) [Erros que deram certo]
 - O porta-aviões de gelo: Projeto Habakkuk e o pykrete (1942-1943) [Leis e ideias absurdas]

@@ -18,6 +18,7 @@ export const THEME_NAMES = Object.keys(THEMES);
 
 const timing = await (await fetch(`../${dir}/work/timing.json`)).json();
 const story = (await import(`../${dir}/story.js`)).default;
+const meta = await fetch(`../${dir}/meta.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})); // optional: series + episode for the badge
 await document.fonts.load("700 40px Poppins", "ação"); await document.fonts.ready;
 const { lines, frames: TOTAL } = timing;
 if (story.scenes.length !== lines.length) throw new Error(`story.js has ${story.scenes.length} scenes but script.txt has ${lines.length} lines: they must match 1 to 1`);
@@ -114,6 +115,28 @@ const captions = (t) => {
   g.restore();
 };
 
+// ---------- hook title (scene 1) and series badge (the rest) ----------
+// story.hook: 1-4 words shown big at the top from the very first frame, so a viewer scrolling with the sound off gets the twist at once.
+// meta.series + meta.episode: a small pill "SÉRIE · EP. 3" from scene 2; on the last scene it says the next episode is coming.
+const pill = (str, y, size, fill, ink) => {
+  g.font = `700 ${size}px Poppins`; let w = g.measureText(str).width; if (w > 900) { size *= 900 / w; g.font = `700 ${size}px Poppins`; w = 900; }
+  g.beginPath(); g.roundRect(W / 2 - w / 2 - size * 0.6, y - size * 0.78, w + size * 1.2, size * 1.56, size * 0.78); g.fillStyle = fill; g.fill();
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = ink; g.fillText(str, W / 2, y + size * 0.04);
+};
+const overlays = (i, t) => {
+  g.save(); g.lineJoin = "round";
+  if (i === 0 && story.hook) { // fully visible on frame 0, a gentle pulse after
+    let size = 100; const str = String(story.hook).toUpperCase(); g.font = `700 ${size}px Poppins`; const w = g.measureText(str).width; if (w > 940) size *= 940 / w;
+    const k = 1 + 0.03 * Math.sin(t * 5); g.translate(W / 2, 300); g.scale(k, k); g.rotate(-0.03); g.font = `700 ${size}px Poppins`; g.textAlign = "center"; g.textBaseline = "middle";
+    g.lineWidth = size * 0.3; g.strokeStyle = "#2b1636"; g.strokeText(str, 0, 0); g.fillStyle = "#ffd84a"; g.fillText(str, 0, 0);
+  } else if (i > 0 && meta.series) {
+    const ep = Number.isInteger(meta.episode) ? meta.episode : null, last = i === starts.length - 1;
+    const str = last && ep ? `SIGA · EP. ${ep + 1} DE ${meta.series.toUpperCase()} EM BREVE` : `${meta.series.toUpperCase()}${ep ? ` · EP. ${ep}` : ""}`;
+    g.globalAlpha = last ? L.clamp(t / 0.25) : 0.92; pill(str, 150, 40, last ? "#ffd84a" : "rgba(43,22,54,.82)", last ? "#2b1636" : "#fff");
+  }
+  g.restore();
+};
+
 const vig = g.createRadialGradient(W / 2, 850, 500, W / 2, 900, 1260); vig.addColorStop(0, "rgba(20,10,30,0)"); vig.addColorStop(1, "rgba(20,10,30,.42)");
 window.renderFrame = (f) => {
   let i = 0; while (i < starts.length - 1 && f >= starts[i + 1]) i++;
@@ -127,7 +150,7 @@ window.renderFrame = (f) => {
   g.save(); g.translate(W / 2 - cx * z, FOCUS - cy * z); g.scale(z, z); sc.draw(s, L); g.restore(); g.restore();
   g.fillStyle = vig; g.fillRect(0, 0, W, H);
   const fl = sc.flash !== undefined ? L.clamp(1 - s.since(sc.flash) / 0.25) * (s.since(sc.flash) >= 0) : 0; if (fl) { g.fillStyle = `rgba(255,255,255,${fl})`; g.fillRect(0, 0, W, H); }
-  captions(f / FPS);
+  overlays(i, t); captions(f / FPS);
 };
 window.TOTAL = TOTAL; window.STARTS = starts;
 window.CUES = story.scenes.flatMap((sc, i) => (sc.sfx ?? []).map(([name, w = 0]) => [Math.max(0, starts[i] + Math.round((typeof w === "string" ? wordTime(i, w) : w) * FPS)), name]));
