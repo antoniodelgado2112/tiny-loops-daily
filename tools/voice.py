@@ -70,20 +70,21 @@ def main():
         if len(seg) > 2 * fade:
             seg[:fade] *= ramp; seg[-fade:] *= ramp[::-1]
         parts.append(seg)
-    prev = 0.0
+    lead = max(0.0, words[0]["t0"] - 0.05)  # the first word starts at once: no dead air in the hook
+    cur = cut = lead; prev = 0.0
     for w in words:
         t0, t1 = w["t0"], w["t1"]; gap = t0 - prev
         if prev and gap > MAX_PAUSE:
             keep(cur, prev + MAX_PAUSE * 0.6); cur = t0 - MAX_PAUSE * 0.4; cut += gap - MAX_PAUSE
         w["t0"], w["t1"] = round(t0 - cut, 3), round(t1 - cut, 3); prev = t1
-    keep(cur, min(len(x) / SR, prev + 0.7)); y = np.concatenate(parts); dur = len(y) / SR
+    keep(cur, min(len(x) / SR, prev + 0.5)); y = np.concatenate(parts); dur = len(y) / SR
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", os.path.join(work, "voice.flac")], input=y.tobytes(), check=True); os.remove(mp3)
     json.dump({"duration": dur, "fps": 30, "frames": round(dur * 30), "lines": out}, open(os.path.join(work, "timing.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{dur:.1f} s, {sum(len(l['words']) for l in out)} words, {len(out)} scenes")
     for i, l in enumerate(out, 1):
         print(f"  {i:2d}  {l['words'][0]['t0']:5.1f}s  {l['text']}")
-    if not 40 <= dur <= 56:
-        print(f"WARNING: aim for 45-50 s ({'lengthen' if dur < 40 else 'shorten'} the script)")
+    if not 29 <= dur <= 37:
+        print(f"WARNING: aim for 30-35 s ({'lengthen' if dur < 29 else 'shorten'} the script)")
 
 
 main()
