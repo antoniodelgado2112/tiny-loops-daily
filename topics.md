@@ -15,3 +15,4 @@
 - A natação olímpica no rio Sena: obstáculos com barcos e o mergulhador que nadou em círculos (1900) [Olimpíadas absurdas]
 - O imposto sobre a barba do czar Pedro, o Grande: navalha na festa, moedinha da barba e o carpinteiro que guardou a barba para o caixão (1698) [Leis e ideias absurdas]
 - A Guerra de Toledo, Ohio contra Michigan: o mapa errado, o canivete de Two Stickney e a península do cobre (1835-1836) [Guerras ridículas]
+- A sacarina: o químico que não lavou as mãos, a patente sem o chefe e a comissão de Roosevelt (1879-1908) [Erros que deram certo]
