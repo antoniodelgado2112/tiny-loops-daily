@@ -85,8 +85,8 @@ export default {
       const go = s.ramp("enfrentou", 0.4), gap = lerp(230, 120, go);
       if (go < 1) { klein({ x: -gap, face: "angry", arms: ["hip", "hip"], r: 0 }); asik({ x: gap, flip: true, face: "angry", arms: ["hip", "hip"] }); }
       else clinch(klein, asik, { t: s.since("enfrentou"), faceA: "angry", faceB: "angry" });
-      group({ x: -230, y: -620, s: s.pop("klein") }, () => { rect(-140, -46, 280, 92, KLEIN, 14); text("KLEIN", 0, 4, 54, "#fff", 250); });
-      group({ x: 230, y: -620, s: s.pop("asikainen") }, () => { rect(-170, -46, 340, 92, ASIK, 14); text("ASIKAINEN", 0, 4, 50, "#fff", 310); });
+      group({ x: -190, y: -620, s: s.pop("klein") }, () => { rect(-140, -46, 280, 92, KLEIN, 14); text("KLEIN", 0, 4, 54, "#fff", 250); });
+      group({ x: 190, y: -620, s: s.pop("asikainen") }, () => { rect(-170, -46, 340, 92, ASIK, 14); text("ASIKAINEN", 0, 4, 50, "#fff", 310); });
     } },
     // 6 the hours go by: the sun crosses the sky, they sag, Klein finally pins him
     { theme: "dusk", cam: [[0, 1.2], [0, 1.3]], shake: ["venceu"], sfx: [["rumble", "onze"], ["thunk", "venceu"]], draw(s) {
@@ -103,8 +103,8 @@ export default {
       klein({ x: 40, y: -160, r: -90, face: "sleep", arms: ["down", "down"] });
       zzz(-180, -330, 1.3);
       judge({ x: 270, flip: true, face: s.after("final") ? "sad" : "neutral", arms: ["down", s.after("exausto") ? "point" : "down"] });
-      group({ x: 120, y: -420, s: s.pop("lutar") }, () => paper({ w: 300, h: 150, lines: ["FINAL"], r: 4 }));
-      stamp("SEM KLEIN", 120, -470, s.once("final", 1));
+      group({ x: 120, y: -440, s: s.pop("lutar") }, () => paper({ w: 300, h: 150, lines: ["FINAL"], r: 4 }));
+      stamp("SEM KLEIN", 140, -380, s.once("final", 1));
     } },
     // 8 the Swede takes the gold without a fight: nobody on the other side of the mat
     { theme: "teal", cam: [[0, 1.25], [0, 1.32]], sfx: [["ting", "ouro"], ["laugh_hits", "lutar"]], draw(s) {
