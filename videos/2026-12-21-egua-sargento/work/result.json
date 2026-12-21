@@ -1,6 +1,7 @@
 {
- "commit": "fb84e93b4f539e35ddabd06153d1249a2b6912a9",
+ "commit": "4ac846ebf191537c5917bd3fe14629309ba813d8",
  "ok": true,
- "stage": "voice",
- "log": "35.7 s, 97 words, 12 scenes\n   1    0.1s  Essa égua virou sargento dos fuzileiros americanos.\n   2    3.0s  E o currículo dela era bem estranho.\n   3    5.3s  Na Guerra da Coreia, um tenente comprou uma égua de corrida.\n   4    8.5s  Pagou duzentos e cinquenta dólares, do próprio bolso.\n   5   11.8s  Ela aprendeu a levar munição morro acima, sozinha.\n   6   15.0s  E comia de tudo: ovos, refrigerante e cerveja.\n   7   18.2s  Uma noite, comeu o próprio cobertor.\n   8   20.7s  Outra vez, comeu as fichas de pôquer de um sargento.\n   9   23.9s  Aí veio a batalha mais pesada.\n  10   26.0s  Num dia, ela subiu o morro cinquenta e uma vezes.\n  11   29.0s  Levou mais de quatro toneladas de munição, mesmo ferida.\n  12   32.6s  Virou sargento, mas nunca pagou as fichas.\n"
+ "stage": "video",
+ "log": "frame 300/1070  31 ms/frame\nframe 600/1070  31 ms/frame\nframe 900/1070  31 ms/frame\npicture done in 33 s\nmusic + 37 sound effects (35.7 s)\nvoice  gated RMS  -23.2 dBFS   peak   -6.4 dBFS   (unchanged)\nmusic  gated RMS  -31.2 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.1 dB vs voice peak (cap -3.1)\nmix    peak   -4.9 dBFS  ->  videos/2026-12-21-egua-sargento/work/mix.wav  (35.683 s)\n-rw-r--r-- 1 runner runner 14374908 Dec 21 11:19 videos/2026-12-21-egua-sargento/work/final.mp4\n35.666667\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-21-egua-sargento/final.mp4"
 }
