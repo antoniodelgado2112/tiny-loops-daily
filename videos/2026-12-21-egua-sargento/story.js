@@ -47,8 +47,8 @@ export default {
     { theme: "day", cam: [[0, 1.4], [0, 1.5]], shake: ["sargento"], sfx: [["ting", "sargento"], ["whoosh", "americanos"]], draw(s) {
       const fl = s.pop("americanos");
       if (fl > 0) group({ x: -360, s: fl }, () => usflag(0, 0, 500));
+      burst(-96, -250, s.once("sargento", 0.5), 1.3);
       reckless({ x: -90, s: 1.7, face: "smug", blanket: true, jump: s.hop("virou", 20) });
-      burst(-96, -250, s.once("sargento", 0.5), 0.8);
       marine({ x: 250, flip: true, face: s.after("fuzileiros") ? "shock" : "neutral", arms: ["down", 150 + 6 * Math.sin(s.t * 4)], jump: s.hop("fuzileiros", 30) });
     } },
     // 2 teaser: her résumé — the mare chews the corner while the officer reads it
@@ -154,9 +154,9 @@ export default {
     } },
     // 12 punchline: sergeant, smug, a chip in her mouth; the gunny holds the IOU
     { theme: "purple", place: "room", cam: [[0, 1.2], [0, 1.28]], shake: ["fichas"], sfx: [["ting", "sargento"], ["thunk", "nunca"], ["laugh_hits", "fichas"]], draw(s) {
-      reckless({ x: 110, s: 1.5, face: "smug", blanket: true, jump: s.hop("sargento", 24), chomp: s.after("fichas") ? () => chip(4, 4, 0.8 * s.pop("fichas")) : null });
-      burst(104, -240, s.once("sargento", 0.5), 0.7);
-      gunny({ x: -300, face: s.after("nunca") ? "angry" : "neutral", arms: ["down", "up"], jump: s.hop("nunca", 34), hold: () => group({ r: 6 + (s.after("fichas") ? Math.sin(s.t * 30) * 4 : 0) }, () => paper({ x: 110, y: 10, w: 170, h: 130, lines: ["DEVE", "$30"] })) });
+      burst(104, -240, s.once("sargento", 0.5), 1.2);
+      reckless({ x: 130, s: 1.5, face: "smug", blanket: true, jump: s.hop("sargento", 24), chomp: s.after("fichas") ? () => chip(4, 4, 0.8 * s.pop("fichas")) : null });
+      gunny({ x: -340, face: s.after("nunca") ? "angry" : "neutral", arms: ["down", "up"], jump: s.hop("nunca", 34), hold: () => group({ r: 6 + (s.after("fichas") ? Math.sin(s.t * 30) * 4 : 0) }, () => paper({ x: 90, y: 10, w: 170, h: 130, lines: ["DEVE", "$30"] })) });
       if (s.after("fichas")) confetti(s.since("fichas"), 30);
     } },
   ],
