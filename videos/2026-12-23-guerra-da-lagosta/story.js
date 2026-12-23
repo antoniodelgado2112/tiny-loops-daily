@@ -184,11 +184,12 @@ export default {
       if (s.after("bateram")) wide("NENHUM TIRO", 0, -560, "#4b8f5c", 0.8 * s.pop("bateram"));
     } },
     // 12 punchline: the lobster alone on its rock
-    { theme: "golden", place: "sea", cam: [[0, 1.4], [0, 1.5]], sfx: [["ting", "lagosta"], ["laugh_hits", "Ninguém"]], draw(s) {
+    { theme: "golden", place: "sea", cam: [[0, 1.3], [20, 1.6]], sfx: [["ting", "lagosta"], ["laugh_hits", "Ninguém"], ["thunk", "perguntou"]], draw(s) {
       navio({ x: -430 - s.t * 40, y: 0, s: 0.25, kind: "br" }); navio({ x: 430 + s.t * 40, y: 0, s: 0.25, kind: "fr", flip: true });
       rock(0, 330);
       const n = s.after("Ninguém");
       lobster({ x: 10, y: -30, s: 1.1, face: n ? "sad" : "neutral", look: n ? Math.sin(s.since("Ninguém") * 4) : 0, jump: s.hop("lagosta", 40) });
+      if (s.after("perguntou")) { group({ x: -150, y: -30, s: 0.45 * s.pop("perguntou") }, () => brFlag(-170, 0, 260, 1)); group({ x: 160, y: -30, s: 0.45 * s.pop(s.at("perguntou") + 0.2) }, () => frFlag(0, 0, 260, 1)); }
       group({ x: 120, y: -470, s: s.pop("lagosta") }, () => bubble("E EU?", { y: 0, w: 230 }));
     } },
   ],
