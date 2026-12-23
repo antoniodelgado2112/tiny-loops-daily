@@ -1,6 +1,7 @@
 {
- "commit": "e93cc723a1db60f9c4f3ef815da14d402078c34c",
+ "commit": "b967c27ccef374760cc990b24a446eee2b86fd6c",
  "ok": true,
- "stage": "voice",
- "log": "35.2 s, 94 words, 12 scenes\n   1    0.1s  O Brasil e a França quase foram à guerra por lagostas.\n   2    3.2s  Tudo por uma pergunta: lagosta anda ou nada?\n   3    6.0s  Barcos franceses pescavam lagosta no Nordeste.\n   4    8.9s  O Brasil disse: lagosta anda no fundo, então é nossa.\n   5   12.5s  A França respondeu: lagosta pula, então é peixe.\n   6   16.0s  Um almirante brasileiro rebateu: então o canguru é uma ave.\n   7   19.6s  O Brasil prendeu três barcos franceses.\n   8   22.2s  A França mandou um navio de guerra.\n   9   24.4s  O Brasil mandou destróieres e aviões.\n  10   27.0s  Os navios ficaram frente a frente no mar.\n  11   29.3s  Os comandantes só bateram continência e seguiram.\n  12   32.0s  E a lagosta? Ninguém perguntou para ela.\n"
+ "stage": "video",
+ "log": "frame 300/1055  50 ms/frame\nframe 600/1055  47 ms/frame\nframe 900/1055  46 ms/frame\npicture done in 49 s\nmusic + 26 sound effects (35.2 s)\nvoice  gated RMS  -23.2 dBFS   peak   -5.6 dBFS   (unchanged)\nmusic  gated RMS  -31.2 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.4 dB vs voice peak (cap -3.1)\nmix    peak   -5.0 dBFS  ->  videos/2026-12-23-guerra-da-lagosta/work/mix.wav  (35.161 s)\n-rw-r--r-- 1 runner runner 13693673 Dec 23 11:20 videos/2026-12-23-guerra-da-lagosta/work/final.mp4\n35.166016\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-23-guerra-da-lagosta/final.mp4"
 }
