@@ -18,3 +18,4 @@
 - A sacarina: o químico que não lavou as mãos, a patente sem o chefe e a comissão de Roosevelt (1879-1908) [Erros que deram certo]
 - A luta de onze horas em Estocolmo: Klein exausto sem final e a final de nove horas sem ouro (1912) [Olimpíadas absurdas]
 - A égua sargento Reckless: comprada por 250 dólares, comia fichas de pôquer e cobertor, 51 viagens com munição no posto Vegas (1952-1954) [Animais na guerra]
+- A Guerra da Lagosta, Brasil contra França: lagosta anda ou nada, o canguru do almirante e o navio Tartu (1961-1963) [Guerras ridículas]
