@@ -153,7 +153,7 @@ export default {
       medal(-225, -100 * k + 6, s.pop("escultura") * 0.6, "1");
     } },
     // 9 a bronze horse pulling a sulky
-    { theme: "lab", place: "room", cam: [[30, 1.4], [70, 1.5]], sfx: [["thunk", "cavalo"], ["ting", "charrete"]], draw(s) {
+    { theme: "lab", place: "room", cam: [[0, 1.38], [20, 1.44]], sfx: [["thunk", "cavalo"], ["ting", "charrete"]], draw(s) {
       rect(-140, -120, 480, 120, "#e9e3d3", 6); rect(-120, -140, 440, 24, "#d9d2c2", 4);
       const p = s.pop("cavalo");
       if (p > 0) trotter(110, -140, 0.85 * p, 0, true);
