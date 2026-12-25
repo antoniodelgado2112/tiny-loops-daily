@@ -1,7 +1,7 @@
 {
- "commit": "f59fc5b221084a60b87dec794981376590f7af8e",
+ "commit": "6158f6fdc9772b7355f74ed4b45955a85b90c5a2",
  "ok": true,
  "stage": "video",
- "log": "frame 300/1007  60 ms/frame\nframe 600/1007  55 ms/frame\nframe 900/1007  54 ms/frame\npicture done in 54 s\nmusic + 25 sound effects (33.6 s)\nvoice  gated RMS  -22.4 dBFS   peak   -6.4 dBFS   (unchanged)\nmusic  gated RMS  -30.3 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -28.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.6 dBFS  ->  videos/2026-12-25-ouro-com-poema/work/mix.wav  (33.559 s)\n-rw-r--r-- 1 runner runner 11990519 Dec 25 11:19 videos/2026-12-25-ouro-com-poema/work/final.mp4\n33.566667\nQA OK\n",
+ "log": "frame 300/1007  32 ms/frame\nframe 600/1007  32 ms/frame\nframe 900/1007  31 ms/frame\npicture done in 32 s\nmusic + 25 sound effects (33.6 s)\nvoice  gated RMS  -22.4 dBFS   peak   -6.4 dBFS   (unchanged)\nmusic  gated RMS  -30.3 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -28.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.6 dBFS  ->  videos/2026-12-25-ouro-com-poema/work/mix.wav  (33.559 s)\n-rw-r--r-- 1 runner runner 11947049 Dec 25 11:21 videos/2026-12-25-ouro-com-poema/work/final.mp4\n33.566667\nQA OK\n",
  "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-25-ouro-com-poema/final.mp4"
 }
