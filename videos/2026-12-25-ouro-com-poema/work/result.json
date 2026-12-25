@@ -1,6 +1,7 @@
 {
- "commit": "1a125b75faf0a662053169f882fae457dd5d1718",
+ "commit": "f59fc5b221084a60b87dec794981376590f7af8e",
  "ok": true,
- "stage": "voice",
- "log": "33.6 s, 99 words, 12 scenes\n   1    0.1s  O criador das Olimpíadas ganhou ouro com um poema.\n   2    2.9s  E ele nem usou o próprio nome.\n   3    4.8s  Pierre de Coubertin, que recriou os Jogos, amava arte.\n   4    8.4s  Em mil novecentos e doze, pôs arte nos Jogos.\n   5   11.4s  Mas quase ninguém mandou poemas.\n   6   13.6s  Então ele mandou um, com dois nomes inventados.\n   7   16.8s  Os juízes deram ouro para a Ode ao Esporte.\n   8   19.4s  E piora: um americano ganhou ouro no tiro e na escultura.\n   9   22.7s  Era um cavalo de bronze puxando uma charrete.\n  10   25.3s  A arte deu medalhas até mil novecentos e quarenta e oito.\n  11   28.3s  Depois, o comitê apagou todas da contagem.\n  12   31.3s  Inclusive o ouro do próprio criador.\n"
+ "stage": "video",
+ "log": "frame 300/1007  60 ms/frame\nframe 600/1007  55 ms/frame\nframe 900/1007  54 ms/frame\npicture done in 54 s\nmusic + 25 sound effects (33.6 s)\nvoice  gated RMS  -22.4 dBFS   peak   -6.4 dBFS   (unchanged)\nmusic  gated RMS  -30.3 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -28.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.6 dBFS  ->  videos/2026-12-25-ouro-com-poema/work/mix.wav  (33.559 s)\n-rw-r--r-- 1 runner runner 11990519 Dec 25 11:19 videos/2026-12-25-ouro-com-poema/work/final.mp4\n33.566667\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-25-ouro-com-poema/final.mp4"
 }
