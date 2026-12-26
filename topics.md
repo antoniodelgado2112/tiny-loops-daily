@@ -20,3 +20,4 @@
 - A égua sargento Reckless: comprada por 250 dólares, comia fichas de pôquer e cobertor, 51 viagens com munição no posto Vegas (1952-1954) [Animais na guerra]
 - A Guerra da Lagosta, Brasil contra França: lagosta anda ou nada, o canguru do almirante e o navio Tartu (1961-1963) [Guerras ridículas]
 - As medalhas olímpicas de arte: o poema de Coubertin com nomes falsos e o ouro de Winans no tiro e na escultura (1912-1948) [Olimpíadas absurdas]
+- A Grande Panjandrum: a roda-bomba de foguetes que perseguiu os almirantes na praia de Westward Ho! (1943-1944) [Leis e ideias absurdas]
