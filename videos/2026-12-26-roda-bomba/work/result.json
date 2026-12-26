@@ -1,6 +1,7 @@
 {
- "commit": "10f1a0761b67e990edd09df275bca94205b52d6c",
+ "commit": "b299c476672f72b505e8b0e8ab82d519dc5be078",
  "ok": true,
- "stage": "voice",
- "log": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/tag/2026-12-26-roda-bomba\n32.7 s, 96 words, 11 scenes\n   1    0.1s  Uma roda-bomba com foguetes perseguiu os próprios almirantes.\n   2    3.5s  E quem fez a roda foi a Marinha britânica.\n   3    5.8s  Na guerra, os alemães tinham muros de concreto nas praias.\n   4    9.2s  A ideia: duas rodas gigantes com explosivo no meio.\n   5   12.4s  Foguetes presos nas rodas fariam tudo rolar até o muro.\n   6   15.7s  No primeiro teste, os foguetes se soltaram e voaram longe.\n   7   19.2s  Então colocaram mais de setenta foguetes.\n   8   21.8s  No teste final, vieram almirantes para ver.\n   9   24.5s  A roda saiu do mar, virou e foi para a plateia.\n  10   27.4s  O fotógrafo continuou filmando até ter que correr.\n  11   30.2s  E os almirantes se esconderam da própria arma.\n"
+ "stage": "video",
+ "log": "frame 300/982  50 ms/frame\nframe 600/982  47 ms/frame\nframe 900/982  48 ms/frame\npicture done in 48 s\nmusic + 27 sound effects (32.7 s)\nvoice  gated RMS  -23.4 dBFS   peak   -5.4 dBFS   (unchanged)\nmusic  gated RMS  -31.3 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.4 dB vs voice peak (cap -3.1)\nmix    peak   -5.1 dBFS  ->  videos/2026-12-26-roda-bomba/work/mix.wav  (32.742 s)\n-rw-r--r-- 1 runner runner 16624880 Dec 26 11:16 videos/2026-12-26-roda-bomba/work/final.mp4\n32.733333\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-26-roda-bomba/final.mp4"
 }
