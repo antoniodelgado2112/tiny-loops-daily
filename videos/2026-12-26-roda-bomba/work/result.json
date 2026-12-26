@@ -1,0 +1,7 @@
+{
+ "commit": "b299c476672f72b505e8b0e8ab82d519dc5be078",
+ "ok": true,
+ "stage": "video",
+ "log": "frame 300/982  50 ms/frame\nframe 600/982  47 ms/frame\nframe 900/982  48 ms/frame\npicture done in 48 s\nmusic + 27 sound effects (32.7 s)\nvoice  gated RMS  -23.4 dBFS   peak   -5.4 dBFS   (unchanged)\nmusic  gated RMS  -31.3 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.4 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.4 dB vs voice peak (cap -3.1)\nmix    peak   -5.1 dBFS  ->  videos/2026-12-26-roda-bomba/work/mix.wav  (32.742 s)\n-rw-r--r-- 1 runner runner 16624880 Dec 26 11:16 videos/2026-12-26-roda-bomba/work/final.mp4\n32.733333\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-26-roda-bomba/final.mp4"
+}
