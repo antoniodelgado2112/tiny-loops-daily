@@ -1,0 +1,7 @@
+{
+ "commit": "00cb2e40d38d92212650d35e138ecb8d7b0b0f27",
+ "ok": true,
+ "stage": "video",
+ "log": "frame 300/1017  54 ms/frame\nframe 600/1017  52 ms/frame\nframe 900/1017  52 ms/frame\npicture done in 54 s\nmusic + 28 sound effects (33.9 s)\nvoice  gated RMS  -23.0 dBFS   peak   -6.3 dBFS   (unchanged)\nmusic  gated RMS  -31.0 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.0 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.0 dB vs voice peak (cap -3.1)\nmix    peak   -4.1 dBFS  ->  videos/2026-12-28-roxo-de-perkin/work/mix.wav  (33.891 s)\n-rw-r--r-- 1 runner runner 11764562 Dec 28 11:18 videos/2026-12-28-roxo-de-perkin/work/final.mp4\n33.900000\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-28-roxo-de-perkin/final.mp4"
+}
