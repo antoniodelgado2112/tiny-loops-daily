@@ -1,6 +1,7 @@
 {
- "commit": "7a5fcf350ce9631695574c940879b29ee85a7b46",
+ "commit": "1788330b529d817bd30fbd2fec03198a84cdea10",
  "ok": true,
- "stage": "voice",
- "log": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/tag/2026-12-29-camelos-do-exercito\n34.1 s, 99 words, 12 scenes\n   1    0.1s  O exército americano já teve uma tropa de camelos.\n   2    3.1s  E o problema nem eram os camelos.\n   3    5.4s  O Congresso pagou trinta mil dólares por camelos de verdade.\n   4    8.7s  Um navio da Marinha trouxe os bichos do Mediterrâneo.\n   5   11.6s  No Texas, cada camelo carregava o dobro de uma mula.\n   6   14.8s  E aguentava dias sem beber água.\n   7   17.0s  O problema eram os cavalos: entravam em pânico com eles.\n   8   20.4s  Aí veio a Guerra Civil, e os sulistas capturaram os camelos.\n   9   24.2s  Quando a guerra acabou, o exército vendeu todos em leilão.\n  10   27.5s  Uns foram parar em circos.\n  11   29.2s  Outros fugiram para o deserto.\n  12   31.1s  No Arizona, viram camelo selvagem por décadas.\n"
+ "stage": "video",
+ "log": "frame 300/1024  48 ms/frame\nframe 600/1024  46 ms/frame\nframe 900/1024  45 ms/frame\npicture done in 47 s\nmusic + 32 sound effects (34.1 s)\nvoice  gated RMS  -23.3 dBFS   peak   -6.5 dBFS   (unchanged)\nmusic  gated RMS  -31.3 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.3 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -4.0 dB vs voice peak (cap -3.1)\nmix    peak   -4.9 dBFS  ->  videos/2026-12-29-camelos-do-exercito/work/mix.wav  (34.129 s)\n-rw-r--r-- 1 runner runner 14981600 Dec 29 11:25 videos/2026-12-29-camelos-do-exercito/work/final.mp4\n34.133333\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-29-camelos-do-exercito/final.mp4"
 }
