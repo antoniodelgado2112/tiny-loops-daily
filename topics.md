@@ -22,3 +22,4 @@
 - As medalhas olímpicas de arte: o poema de Coubertin com nomes falsos e o ouro de Winans no tiro e na escultura (1912-1948) [Olimpíadas absurdas]
 - A Grande Panjandrum: a roda-bomba de foguetes que perseguiu os almirantes na praia de Westward Ho! (1943-1944) [Leis e ideias absurdas]
 - O roxo de Perkin: a quinina que virou gosma preta, os caramujos do roxo antigo e a rainha Vitória de malva (1856-1858) [Erros que deram certo]
+- A tropa de camelos do exército americano: trinta mil dólares, cavalos em pânico, capturados pelos sulistas e camelos selvagens no Arizona (1855-1891) [Animais na guerra]
