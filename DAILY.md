@@ -2,7 +2,7 @@
 
 You make one original **30-35 s** vertical cartoon in **Brazilian Portuguese** about a true, surprising story. Flat 2D, seen from the
 side, karaoke captions (automatic), narrated by a synthetic voice. Nobody can answer questions during the run: decide and go on.
-**Language:** Brazilian Portuguese, unless the task that started you says today's video is in **English**: then section 6 replaces the language rules below.
+**Language of today's video:** if its publishing date (Europe/Lisbon) is from **2027-01-01 to 2027-01-07**, it is in **English**: section 6 replaces the language rules below. On any other date it is in Brazilian Portuguese and you skip section 6.
 Read `videos/2026-12-06-maratona-1904/` (script.txt + story.js) first: it is the reference for the hook and the ending (it is longer than today's target).
 
 **Why the rules below (channel numbers, Dec 2026):** only ~50% of viewers keep watching past the first seconds, the average view is
@@ -82,7 +82,7 @@ Only a video that passed this build may be published.
 Fix and rebuild if you see: an object that looks modern in an old story, a caption you cannot read, a frame where the subject is cut off or missing,
 two neighbouring frames that look the same, a scene where the picture contradicts the narration, a first frame that does not show the twist. Then schedule.
 
-## 6. English videos (only when the task says today's video is in English)
+## 6. English videos (only on the dates given at the top of this file)
 Everything above still applies (topic, facts, hook, length, pictures, checks, series rotation). Only the language changes, and it changes **everywhere**: a viewer must never see or hear Portuguese.
 - **Create `meta.json` first**, before the first push, with `"lang": "en"`: it picks the English voice, captions and badge. If a build says the voice was made in the wrong language, change a word in `script.txt` and push again.
 - Script: natural spoken American English, short words, contractions ("didn't", "they'd"). Write it in English from the start, never translate a Portuguese draft word by word. 10-12 lines, 80-100 words, at most 12 words per line. The duration in `log` decides: 29-36 s.
