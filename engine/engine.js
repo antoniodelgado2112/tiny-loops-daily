@@ -19,6 +19,8 @@ export const THEME_NAMES = Object.keys(THEMES);
 const timing = await (await fetch(`../${dir}/work/timing.json`)).json();
 const story = (await import(`../${dir}/story.js`)).default;
 const meta = await fetch(`../${dir}/meta.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})); // optional: series + episode for the badge
+const LANG = meta.lang ?? "pt"; // "pt" (default) or "en": captions and badge. The voice must have been made in the same language:
+if ((timing.lang ?? "pt") !== LANG) throw new Error(`meta.json says lang "${LANG}" but the voice was made in "${timing.lang ?? "pt"}": change a word in script.txt and push again`);
 await document.fonts.load("700 40px Poppins", "ação"); await document.fonts.ready;
 const { lines, frames: TOTAL } = timing;
 if (story.scenes.length !== lines.length) throw new Error(`story.js has ${story.scenes.length} scenes but script.txt has ${lines.length} lines: they must match 1 to 1`);
@@ -101,16 +103,54 @@ const digits = (ws) => {
   }
   return out;
 };
+// English: "nineteen thirty-six" -> "1936", "two hundred and fifty" -> "250", "thirty thousand" -> "30,000". Same rule for lone small numbers.
+const NUM_EN = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+  twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000, million: 1e6 };
+const smallEn = (p) => { // one written word below 100: "six" -> 6, "thirty-six" -> 36, otherwise undefined
+  const v = p.split("-").map((x) => NUM_EN[x.replace(/[^a-z]/g, "")]);
+  if (v.length === 1) return v[0] < 100 ? v[0] : undefined;
+  return v.length === 2 && v[0] >= 20 && v[0] < 100 && v[1] > 0 && v[1] < 10 ? v[0] + v[1] : undefined;
+};
+const digitsEn = (ws) => {
+  const out = []; let i = 0;
+  const low = (k) => (ws[k]?.w ?? "").toLowerCase(), small = (k) => smallEn(low(k)), big = (k) => { const v = NUM_EN[bare(low(k))]; return v >= 100 ? v : undefined; };
+  const stops = (k) => /[.,;:!?…]$/.test(ws[k].w);
+  while (i < ws.length) {
+    let value, last = i, year = false; const a = small(i);
+    if (a !== undefined) {
+      const b = stops(i) ? undefined : small(i + 1), oh = !stops(i) && /^(oh|o)$/.test(low(i + 1)) ? small(i + 2) : undefined;
+      if (a >= 10 && a <= 20 && b >= 10) { value = a * 100 + b; last = i + 1; year = true; }
+      else if (a >= 10 && a <= 20 && oh > 0 && oh < 10) { value = a * 100 + oh; last = i + 2; year = true; }
+      else {
+        let total = 0, cur = a, j = i + 1;
+        while (j < ws.length && !stops(j - 1)) {
+          const m = big(j), and = low(j) === "and" && NUM_EN[bare(low(j - 1))] >= 100 ? 1 : 0, v = small(j + and);
+          if (m === 100 && cur > 0 && cur < 100) cur *= 100;
+          else if (m >= 1000 && cur > 0) { total += cur * m; cur = 0; }
+          else if (v !== undefined && NUM_EN[bare(low(j - 1))] >= 100) { cur += v; j += and; }
+          else break;
+          last = j; j++;
+        }
+        value = total + cur; year = value >= 1100 && value < 2100 && value % 1000 !== 0 && (value < 2000 ? last === i + 1 && value % 100 === 0 : true);
+      }
+    }
+    if (value !== undefined && (last > i || value >= 20)) {
+      const tail = ws[last].w.match(/[.,;:!?…"”]+$/)?.[0] ?? "";
+      out.push({ w: (year ? String(value) : value.toLocaleString("en-US")) + tail, t0: ws[i].t0, t1: ws[last].t1 }); i = last + 1;
+    } else { out.push(ws[i]); i++; }
+  }
+  return out;
+};
 const groups = [];
 for (const l of lines) { let cur = []; const push = () => { if (cur.length) groups.push(cur); cur = []; };
-  for (const w of digits(l.words)) { if (cur.length && (cur.length >= 4 || [...cur, w].map((x) => x.w).join(" ").length > 20)) push(); cur.push(w); if (/[.,;:!?…]$/.test(w.w)) push(); } push(); }
+  for (const w of (LANG === "en" ? digitsEn : digits)(l.words)) { if (cur.length && (cur.length >= 4 || [...cur, w].map((x) => x.w).join(" ").length > 20)) push(); cur.push(w); if (/[.,;:!?…]$/.test(w.w)) push(); } push(); }
 const captions = (t) => {
   let i = -1; for (let k = 0; k < groups.length; k++) if (t >= groups[k][0].t0 - 0.05) i = k;
   if (i < 0) return; const ws = groups[i], end = ws.at(-1).t1; if (t > end + 0.35 && !(groups[i + 1] && groups[i + 1][0].t0 - end < 0.5)) return;
   let size = 74; const set = () => (g.font = `700 ${size}px Poppins`); set(); const sp = () => size * 0.24;
   const width = () => ws.reduce((a, w) => a + g.measureText(w.w).width, 0) + sp() * (ws.length - 1); while (width() > 960) { size -= 2; set(); }
   let active = 0; ws.forEach((w, k) => { if (t >= w.t0 - 0.04) active = k; });
-  const p = L.clamp((t - ws[0].t0 + 0.05) / 0.1), y = 1496; g.save(); g.globalAlpha = 1; g.translate(W / 2, y); // always fully opaque: a faded caption is unreadable on busy backgrounds g.scale(0.94 + 0.06 * p, 0.94 + 0.06 * p); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
+  const p = L.clamp((t - ws[0].t0 + 0.05) / 0.1), y = 1496; g.save(); g.lineJoin = "round"; g.globalAlpha = 1; g.translate(W / 2, y); // always fully opaque: a faded caption is unreadable on busy backgrounds g.scale(0.94 + 0.06 * p, 0.94 + 0.06 * p); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
   for (const pass of [0, 1]) { let x = -width() / 2; ws.forEach((w, k) => { if (!pass) { g.lineWidth = 22; g.strokeStyle = "#2b1636"; g.strokeText(w.w, x, 0); } else { g.fillStyle = k === active ? "#ffd84a" : "#fff"; g.fillText(w.w, x, 0); } x += g.measureText(w.w).width + sp(); }); }
   g.restore();
 };
@@ -118,6 +158,8 @@ const captions = (t) => {
 // ---------- hook title (scene 1) and series badge (the rest) ----------
 // story.hook: 1-4 words shown big at the top from the very first frame, so a viewer scrolling with the sound off gets the twist at once.
 // meta.series + meta.episode: a small pill "SÉRIE · EP. 3" from scene 2; on the last scene it says the next episode is coming.
+// Series names stay in Portuguese in meta.json and topics.md (the episode count depends on them); English videos show the translation.
+const SERIES_EN = { "Animais na guerra": "Animals at war", "Olimpíadas absurdas": "Absurd Olympics", "Guerras ridículas": "Ridiculous wars", "Erros que deram certo": "Mistakes that worked", "Leis e ideias absurdas": "Absurd laws and ideas" };
 const pill = (str, y, size, fill, ink) => {
   g.font = `700 ${size}px Poppins`; let w = g.measureText(str).width; if (w > 900) { size *= 900 / w; g.font = `700 ${size}px Poppins`; w = 900; }
   g.beginPath(); g.roundRect(W / 2 - w / 2 - size * 0.6, y - size * 0.78, w + size * 1.2, size * 1.56, size * 0.78); g.fillStyle = fill; g.fill();
@@ -131,7 +173,8 @@ const overlays = (i, t) => {
     g.lineWidth = size * 0.3; g.strokeStyle = "#2b1636"; g.strokeText(str, 0, 0); g.fillStyle = "#ffd84a"; g.fillText(str, 0, 0);
   } else if (i > 0 && meta.series) {
     const ep = Number.isInteger(meta.episode) ? meta.episode : null, last = i === starts.length - 1;
-    const str = last && ep ? `SIGA · EP. ${ep + 1} DE ${meta.series.toUpperCase()} EM BREVE` : `${meta.series.toUpperCase()}${ep ? ` · EP. ${ep}` : ""}`;
+    const name = (LANG === "en" ? SERIES_EN[meta.series] ?? meta.series : meta.series).toUpperCase();
+    const str = last && ep ? (LANG === "en" ? `FOLLOW · ${name} EP. ${ep + 1} COMING SOON` : `SIGA · EP. ${ep + 1} DE ${name} EM BREVE`) : `${name}${ep ? ` · EP. ${ep}` : ""}`;
     g.globalAlpha = last ? L.clamp(t / 0.25) : 0.92; pill(str, 150, 40, last ? "#ffd84a" : "rgba(43,22,54,.82)", last ? "#2b1636" : "#fff");
   }
   g.restore();

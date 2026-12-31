@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """Narration + exact word timings.   python3 tools/voice.py videos/<slug> [--rate +14%]
-Reads script.txt (one line = one scene), speaks it with the free Microsoft neural voice pt-BR-AntonioNeural and writes
-work/voice.flac and work/timing.json {duration, frames, lines: [{text, words: [{w, t0, t1}]}]}."""
+Reads script.txt (one line = one scene), speaks it with a free Microsoft neural voice (meta.json "lang": "pt" by default, or "en") and writes
+work/voice.flac and work/timing.json {lang, duration, frames, lines: [{text, words: [{w, t0, t1}]}]}."""
 import argparse, asyncio, json, os, re, subprocess, sys, unicodedata
 import edge_tts
 import numpy as np
 
 MAX_PAUSE = 0.42  # seconds: the service leaves ~0.8 s between sentences, too slow for a Short
 SR = 48000
-VOICE = "pt-BR-AntonioNeural"
+VOICES = {"pt": ("pt-BR-AntonioNeural", "+14%"), "en": ("en-US-AndrewNeural", "+10%")}  # voice, speed
 
 
 def letters(s):
     return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s.lower()))
 
 
-async def speak(text, out, rate):
+async def speak(text, out, voice, rate):
     bounds = []
     with open(out, "wb") as f:
-        async for c in edge_tts.Communicate(text, VOICE, rate=rate, boundary="WordBoundary").stream():
+        async for c in edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary").stream():
             if c["type"] == "audio":
                 f.write(c["data"])
             elif c["type"] == "WordBoundary":
@@ -27,7 +27,12 @@ async def speak(text, out, rate):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("--rate", default="+14%"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("--rate", default=None); a = ap.parse_args()
+    meta = os.path.join(a.video, "meta.json")
+    lang = json.load(open(meta, encoding="utf-8-sig")).get("lang", "pt") if os.path.exists(meta) else "pt"
+    if lang not in VOICES:
+        sys.exit(f'meta.json: unknown "lang" {lang!r}, use one of {sorted(VOICES)}')
+    voice, rate = VOICES[lang]; rate = a.rate or rate
     lines = [l.strip() for l in open(os.path.join(a.video, "script.txt"), encoding="utf-8-sig") if l.strip()]
     bad = [l for l in lines if re.search(r"\d", l)]
     if bad:
@@ -35,7 +40,7 @@ def main():
     work = os.path.join(a.video, "work"); os.makedirs(work, exist_ok=True); mp3 = os.path.join(work, "voice.mp3")
     for attempt in range(4):
         try:
-            bounds = asyncio.run(speak(" ".join(lines), mp3, a.rate))
+            bounds = asyncio.run(speak(" ".join(lines), mp3, voice, rate))
             if bounds:
                 break
         except Exception as e:
@@ -79,8 +84,8 @@ def main():
         w["t0"], w["t1"] = round(t0 - cut, 3), round(t1 - cut, 3); prev = t1
     keep(cur, min(len(x) / SR, prev + 0.5)); y = np.concatenate(parts); dur = len(y) / SR
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", os.path.join(work, "voice.flac")], input=y.tobytes(), check=True); os.remove(mp3)
-    json.dump({"duration": dur, "fps": 30, "frames": round(dur * 30), "lines": out}, open(os.path.join(work, "timing.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"{dur:.1f} s, {sum(len(l['words']) for l in out)} words, {len(out)} scenes")
+    json.dump({"lang": lang, "duration": dur, "fps": 30, "frames": round(dur * 30), "lines": out}, open(os.path.join(work, "timing.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{dur:.1f} s, {sum(len(l['words']) for l in out)} words, {len(out)} scenes, {voice}")
     for i, l in enumerate(out, 1):
         print(f"  {i:2d}  {l['words'][0]['t0']:5.1f}s  {l['text']}")
     if not 29 <= dur <= 37:
