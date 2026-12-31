@@ -23,3 +23,4 @@
 - A Grande Panjandrum: a roda-bomba de foguetes que perseguiu os almirantes na praia de Westward Ho! (1943-1944) [Leis e ideias absurdas]
 - O roxo de Perkin: a quinina que virou gosma preta, os caramujos do roxo antigo e a rainha Vitória de malva (1856-1858) [Erros que deram certo]
 - A tropa de camelos do exército americano: trinta mil dólares, cavalos em pânico, capturados pelos sulistas e camelos selvagens no Arizona (1855-1891) [Animais na guerra]
+- A final olímpica de basquete na lama: quadra de tênis, temporal, dezenove a oito e as medalhas do inventor canadense Naismith (1936) [Olimpíadas absurdas]
