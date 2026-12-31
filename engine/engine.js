@@ -150,7 +150,7 @@ const captions = (t) => {
   let size = 74; const set = () => (g.font = `700 ${size}px Poppins`); set(); const sp = () => size * 0.24;
   const width = () => ws.reduce((a, w) => a + g.measureText(w.w).width, 0) + sp() * (ws.length - 1); while (width() > 960) { size -= 2; set(); }
   let active = 0; ws.forEach((w, k) => { if (t >= w.t0 - 0.04) active = k; });
-  const p = L.clamp((t - ws[0].t0 + 0.05) / 0.1), y = 1496; g.save(); g.globalAlpha = 1; g.translate(W / 2, y); // always fully opaque: a faded caption is unreadable on busy backgrounds g.scale(0.94 + 0.06 * p, 0.94 + 0.06 * p); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
+  const p = L.clamp((t - ws[0].t0 + 0.05) / 0.1), y = 1496; g.save(); g.lineJoin = "round"; g.globalAlpha = 1; g.translate(W / 2, y); // always fully opaque: a faded caption is unreadable on busy backgrounds g.scale(0.94 + 0.06 * p, 0.94 + 0.06 * p); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
   for (const pass of [0, 1]) { let x = -width() / 2; ws.forEach((w, k) => { if (!pass) { g.lineWidth = 22; g.strokeStyle = "#2b1636"; g.strokeText(w.w, x, 0); } else { g.fillStyle = k === active ? "#ffd84a" : "#fff"; g.fillText(w.w, x, 0); } x += g.measureText(w.w).width + sp(); }); }
   g.restore();
 };
