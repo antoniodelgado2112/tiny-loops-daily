@@ -1,6 +1,7 @@
 {
- "commit": "9a15bef04796a784ff4a6a08fac64b1c592d4bae",
+ "commit": "6e4b60623061866b61c02afb718d9dd0c17b3d93",
  "ok": true,
- "stage": "voice",
- "log": "35.1 s, 99 words, 12 scenes\n   1    0.1s  A primeira final olímpica de basquete foi jogada na lama.\n   2    3.1s  E o inventor do basquete estava assistindo.\n   3    5.5s  Foi em Berlim, em mil novecentos e trinta e seis.\n   4    8.4s  Os jogos eram em quadras de tênis, ao ar livre.\n   5   11.4s  Na final, Estados Unidos contra Canadá, caiu um temporal.\n   6   15.2s  A quadra virou lama, e quicar a bola era quase impossível.\n   7   18.7s  Os jogadores só passavam a bola, escorregando.\n   8   21.6s  Um jornalista disse que parecia polo aquático.\n   9   24.5s  No segundo tempo, foram só oito pontos.\n  10   27.3s  Os americanos ganharam o ouro: dezenove a oito.\n  11   30.2s  Quem entregou as medalhas foi James Naismith, o inventor.\n  12   33.5s  Ele nasceu no Canadá.\n"
+ "stage": "video",
+ "log": "frame 300/1052  60 ms/frame\nframe 600/1052  56 ms/frame\nframe 900/1052  55 ms/frame\npicture done in 58 s\nmusic + 28 sound effects (35.1 s)\nvoice  gated RMS  -23.2 dBFS   peak   -6.8 dBFS   (unchanged)\nmusic  gated RMS  -31.1 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -29.2 dBFS   =  -6.0 dB vs voice   (target <= -6.0)   peak  -3.7 dB vs voice peak (cap -3.1)\nmix    peak   -4.2 dBFS  ->  videos/2026-12-31-basquete-na-lama/work/mix.wav  (35.071 s)\n-rw-r--r-- 1 runner runner 16456779 Dec 31 11:25 videos/2026-12-31-basquete-na-lama/work/final.mp4\n35.066667\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2026-12-31-basquete-na-lama/final.mp4"
 }
