@@ -30,7 +30,7 @@ const medal = (x, y, s = 1, c = "#f2c53d") => group({ x, y, s }, () => { poly([[
 const leaf = (x, y, s = 1) => group({ x, y, s }, () => poly([[0, -90], [16, -56], [40, -64], [32, -24], [70, -34], [56, 0], [74, 12], [20, 30], [10, 56], [0, 38], [-10, 56], [-20, 30], [-74, 12], [-56, 0], [-70, -34], [-32, -24], [-40, -64], [-16, -56]], "#c8302c"));
 const usflag = (x, pole = 420) => flag({ x, pole, w: 180, h: 112, stripes: ["#c8302c", "#fff", "#c8302c", "#fff", "#c8302c", "#fff", "#c8302c"], emblem: (w, h) => { rect(0, 0, w * 0.42, h * 0.54, "#2f3f80", 0, 0); for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) ell(10 + j * 17, 10 + i * 20, 4, 4, "#fff", 0); } });
 const banner = (x, y, label, color, s = 1) => group({ x, y, s }, () => { rect(-120, -42, 240, 84, color, 10); text(label, 0, 2, 50, color === "#f4f1ea" ? "#2f3f80" : "#fff", 210); });
-const board = (x, y, a, b, s = 1) => group({ x, y, s }, () => { rect(-200, -130, 400, 260, "#2b2b30", 12); text("EUA", -95, -80, 40, "#f4f1ea"); text("CAN", 95, -80, 40, "#f4f1ea"); rect(-170, -50, 150, 140, "#111", 8, 3); rect(20, -50, 150, 140, "#111", 8, 3); text(String(a), -95, 22, 100, "#ffd84a"); text(String(b), 95, 22, 100, "#ffd84a"); });
+const board = (x, y, a, b, s = 1) => group({ x, y, s }, () => { rect(-200, -130, 400, 260, "#3e5a3a", 6); for (let k = 0; k < 4; k++) line([[-196, -66 + k * 62], [196, -66 + k * 62]], "#33492f", 3); text("EUA", -95, -80, 40, "#f4f1ea"); text("CAN", 95, -80, 40, "#f4f1ea"); for (const [x, v] of [[-95, a], [95, b]]) { line([[x - 40, -60], [x - 40, -46]], "#8a8a8a", 4); line([[x + 40, -60], [x + 40, -46]], "#8a8a8a", 4); rect(x - 75, -46, 150, 136, "#f1e6cc", 4, 4); text(String(v), x, 24, 96, INK); } });
 
 export default {
   hook: "BASQUETE NA LAMA",
