@@ -1,0 +1,7 @@
+{
+ "commit": "4dce19a8accf010461874828d199d9d03ae7fcea",
+ "ok": true,
+ "stage": "video",
+ "log": "frame 300/889  56 ms/frame\nframe 600/889  58 ms/frame\npicture done in 54 s\nmusic + 26 sound effects (29.6 s)\nvoice  gated RMS  -22.8 dBFS   peak   -6.2 dBFS   (unchanged)\nmusic  gated RMS  -30.8 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -28.9 dBFS   =  -6.1 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.7 dBFS  ->  videos/2027-01-01-guerra-da-chaleira/work/mix.wav  (29.638 s)\n-rw-r--r-- 1 runner runner 13456134 Jan  1 11:17 videos/2027-01-01-guerra-da-chaleira/work/final.mp4\n29.633333\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2027-01-01-guerra-da-chaleira/final.mp4"
+}
