@@ -1,6 +1,7 @@
 {
- "commit": "6305e8ac70c6e8a1341d95647c60a390fbfa3754",
+ "commit": "4dce19a8accf010461874828d199d9d03ae7fcea",
  "ok": true,
- "stage": "voice",
- "log": "29.6 s, 100 words, 12 scenes, en-US-AndrewNeural\n   1    0.1s  The only shot fired in this war hit a pot of soup.\n   2    2.7s  And that one shot won the battle.\n   3    4.4s  In seventeen eighty-four, Emperor Joseph wanted the river to Antwerp reopened.\n   4    8.5s  The Dutch had kept it closed for two hundred years.\n   5   11.0s  So Joseph sent three ships down it anyway.\n   6   13.4s  The Dutch sent one warship, the Dolphin.\n   7   15.5s  It fired a single cannonball.\n   8   17.3s  The ball smashed a soup kettle on deck. Nobody got hurt.\n   9   20.7s  And the emperor's ship surrendered on the spot.\n  10   23.0s  Furious, Joseph declared war on the Dutch.\n  11   25.6s  The peace deal kept the river closed.\n  12   27.6s  Then the winners paid the loser millions.\n"
+ "stage": "video",
+ "log": "frame 300/889  56 ms/frame\nframe 600/889  58 ms/frame\npicture done in 54 s\nmusic + 26 sound effects (29.6 s)\nvoice  gated RMS  -22.8 dBFS   peak   -6.2 dBFS   (unchanged)\nmusic  gated RMS  -30.8 dBFS   =  -8.0 dB vs voice   (target -8.0)\nsfx    gated RMS  -28.9 dBFS   =  -6.1 dB vs voice   (target <= -6.0)   peak  -3.1 dB vs voice peak (cap -3.1)\nmix    peak   -5.7 dBFS  ->  videos/2027-01-01-guerra-da-chaleira/work/mix.wav  (29.638 s)\n-rw-r--r-- 1 runner runner 13456134 Jan  1 11:17 videos/2027-01-01-guerra-da-chaleira/work/final.mp4\n29.633333\nQA OK\n",
+ "video_url": "https://github.com/antoniodelgado2112/tiny-loops-daily/releases/download/2027-01-01-guerra-da-chaleira/final.mp4"
 }
