@@ -34,7 +34,7 @@ const bigShip = ({ x = 0, s = 1, flip, color, stripes = IMPERIAL, emblem = EAGLE
 };
 const dolphin = (x, y, s = 1, r = 0) => group({ x, y, s, r }, () => { curve([[-130, 10], [-60, -40], [60, -36], [130, 0], [60, 30], [-60, 30]], INK, 4, "#8aa3b8"); poly([[-10, -34], [20, -80], [30, -34]], "#8aa3b8"); poly([[-128, 6], [-170, -26], [-160, 20], [-176, 44]], "#8aa3b8"); ell(150, 2, 26, 10, "#8aa3b8"); ell(80, -10, 7, 7, INK, 0); arc(110, 8, 14, 0.2, 1.6, INK, 3); });
 const moneyBag = (x, y, s = 1) => group({ x, y, s }, () => { curve([[-30, -150], [-80, -80], [-90, -10], [0, 6], [90, -10], [80, -80], [30, -150]], INK, 4, "#c99a5b"); line([[-34, -150], [34, -150]], "#7a4f30", 10); text("GUILDERS", 0, -60, 30, "#5a3418", 150); });
-const riverMap = (u, a, o = {}) => { paper({ w: 420, h: 480, lines: [], ...o }); if (u > 0) { const p = []; for (let i = 0; i <= 20 * u; i++) p.push([Math.sin(i * 0.7) * 50, -440 + i * 20]); curve(p, "#3f8fc6", 22); } if (a > 0) group({ x: 40, y: -300, s: a }, () => { ell(0, 0, 18, 18, "#c8302c", 4); text("ANTWERP", 60, -50, 40, INK, 220); }); };
+const riverMap = (u, a, o = {}) => { paper({ w: 420, h: 480, lines: [], ...o }); text("THE SCHELDT", 0, -440, 36, "#2f5aa8", 300); if (u > 0) { const p = []; for (let i = 0; i <= 19 * u; i++) p.push([-40 + Math.sin(i * 0.7) * 50, -400 + i * 20]); curve(p, "#3f8fc6", 22); } if (a > 0) group({ x: 40, y: -300, s: a }, () => { ell(0, 0, 18, 18, "#c8302c", 4); text("ANTWERP", 40, -46, 36, INK, 200); }); };
 
 export default {
   hook: "ONLY SHOT: SOUP",
@@ -58,8 +58,8 @@ export default {
       if (s.after("won")) { group({ x: 250, y: -330, s: s.pop("won") }, () => { rect(-120, -56, 240, 112, "#f2c53d", 20); text("VICTORY", 0, 2, 52, "#5a3418", 210); }); confetti(s.since("won"), 50); }
     } },
     // 3 Joseph wants the river to Antwerp open
-    { theme: "purple", place: "room", cam: [[-20, 1.3], [20, 1.38]], sfx: [["ting", "Joseph"], ["brush", "river"], ["whoosh", "reopened"]], draw(s) {
-      group({ x: 150, y: -140, s: s.pop("Joseph") }, () => riverMap(s.ramp("river", 0.8), s.pop("Antwerp"), { w: 380 }));
+    { theme: "purple", place: "room", cam: [[-20, 1.3], [20, 1.38]], sfx: [["brush", "Emperor"], ["ting", "river"], ["whoosh", "reopened"]], draw(s) {
+      group({ x: 150, y: -140, s: s.pop(0.2) }, () => riverMap(s.ramp("Emperor", 1.6), s.pop("river"), { w: 380 }));
       const p = s.after("reopened");
       joseph({ x: -250, h: 350, face: p ? "angry" : "smug", arms: ["hip", p ? "point" : "hip"], jump: s.hop("reopened", 30) });
       if (p) group({ x: -240, y: -620, s: s.pop("reopened") }, () => bubble("OPEN IT!", { y: 0, w: 320 }));
